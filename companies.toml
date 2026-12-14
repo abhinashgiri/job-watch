@@ -29,6 +29,8 @@ domain = "microsoft.com"
 name = "Amazon"
 group = "US big tech, cloud, and product"
 ats = "amazon"
+# Amazon titles with no level ("Software Development Engineer") are SDE1.
+allow_unlevelled = false
 
 [[company]]
 name = "Apple"
@@ -115,8 +117,8 @@ url = "https://intuit.wd1.myworkdayjobs.com/en-US/Intuit"
 [[company]]
 name = "ServiceNow"
 group = "US big tech, cloud, and product"
-ats = "smartrecruiters"
-slug = "ServiceNow"
+ats = "auto"
+slugs = ["servicenow"]
 
 [[company]]
 name = "Workday"
@@ -181,8 +183,8 @@ slugs = ["shopify"]
 [[company]]
 name = "Spotify"
 group = "US big tech, cloud, and product"
-ats = "lever"
-slug = "spotify"
+ats = "auto"
+slugs = ["spotify"]
 
 [[company]]
 name = "Pinterest"
@@ -362,8 +364,8 @@ slug = "brex"
 [[company]]
 name = "Plaid"
 group = "US big tech, cloud, and product"
-ats = "lever"
-slug = "plaid"
+ats = "auto"
+slugs = ["plaid"]
 
 [[company]]
 name = "Coinbase"
@@ -482,8 +484,8 @@ slugs = ["miro", "realtimeboardglobal"]
 [[company]]
 name = "Grammarly"
 group = "US big tech, cloud, and product"
-ats = "greenhouse"
-slug = "grammarly"
+ats = "auto"
+slugs = ["grammarly"]
 
 [[company]]
 name = "GitLab"
@@ -530,8 +532,8 @@ slug = "supabase"
 [[company]]
 name = "Dynatrace"
 group = "Developer tools, infrastructure, and other product"
-ats = "smartrecruiters"
-slug = "Dynatrace"
+ats = "auto"
+slugs = ["dynatrace"]
 
 [[company]]
 name = "New Relic"
@@ -542,8 +544,8 @@ slugs = ["newrelic"]
 [[company]]
 name = "Cohesity"
 group = "Developer tools, infrastructure, and other product"
-ats = "greenhouse"
-slug = "cohesity"
+ats = "auto"
+slugs = ["cohesity"]
 
 [[company]]
 name = "Lyft"
@@ -580,8 +582,8 @@ careers = "https://careersatagoda.com/"
 [[company]]
 name = "Thoughtworks"
 group = "Developer tools, infrastructure, and other product"
-ats = "greenhouse"
-slug = "thoughtworks"
+ats = "auto"
+slugs = ["thoughtworks"]
 
 [[company]]
 name = "Sprinklr"
@@ -728,8 +730,8 @@ slugs = ["razorpaysoftwareprivatelimited", "razorpay"]
 [[company]]
 name = "PhonePe"
 group = "Indian product, internet, and fintech"
-ats = "greenhouse"
-slug = "phonepe"
+ats = "auto"
+slugs = ["phonepe", "phonepeprivatelimited"]
 
 [[company]]
 name = "CRED"
@@ -792,14 +794,14 @@ careers = "https://careers.zohocorp.com/jobs/Careers"
 [[company]]
 name = "Postman"
 group = "Indian product, internet, and fintech"
-ats = "greenhouse"
-slug = "postman"
+ats = "auto"
+slugs = ["postman", "getpostman"]
 
 [[company]]
 name = "BrowserStack"
 group = "Indian product, internet, and fintech"
-ats = "greenhouse"
-slug = "browserstack"
+ats = "auto"
+slugs = ["browserstack"]
 
 [[company]]
 name = "Chargebee"
@@ -963,8 +965,8 @@ careers = "https://aexp.eightfold.ai/careers?location=India"
 [[company]]
 name = "Visa"
 group = "Finance, trading, and payments"
-ats = "smartrecruiters"
-slug = "Visa"
+ats = "auto"
+slugs = ["visa"]
 
 [[company]]
 name = "Mastercard"

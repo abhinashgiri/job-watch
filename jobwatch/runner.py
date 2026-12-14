@@ -18,6 +18,7 @@ from .score import Scorer
 from .store import SeenStore
 
 MAX_LINES = 10
+FILTER_KEYS = ("allow_unlevelled", "allow_staff", "require_role_word")
 
 
 @dataclass
@@ -89,12 +90,20 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
     store = SeenStore(os.path.join(state, "seen.json"))
     disc = Discovery(os.path.join(state, "discovered.json"))
 
+    fcfg = cfg.get("filters", {})
+    per_company = {}
+    for c in companies:
+        over = {k: c.params[k] for k in FILTER_KEYS if k in c.params}
+        if over:
+            per_company[c.name] = Filters({**fcfg, **over})
+
     rr = RunResult(started=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futs = [pool.submit(_fetch_one, c, disc) for c in companies]
         for f in as_completed(futs):
             res, jobs = f.result()
-            hits = [j for j in jobs if filt.match(j)]
+            f_ = per_company.get(res.name, filt)
+            hits = [j for j in jobs if f_.match(j)]
             res.matched = len(hits)
             rr.companies.append(res)
             rr.matches.extend(hits)

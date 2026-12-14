@@ -7,6 +7,18 @@ Optional: queries = [...] search terms; india_facet = {facetName: [ids]} to filt
 import re
 
 from ..http import FetchError, get_json, post_json
+
+
+def _search(base: str, facets: dict, q: str, offset: int) -> dict:
+    body = {"appliedFacets": facets, "limit": PAGE, "offset": offset, "searchText": q}
+    try:
+        return post_json(base + "/jobs", body)
+    except FetchError as e:
+        # Some tenants answer 422 to some search texts; retry once with a plainer one.
+        if "HTTP 422" not in str(e):
+            raise
+        body["searchText"] = q.replace("India", "").strip()
+        return post_json(base + "/jobs", body)
 from ..models import Company, Job
 from ..text import strip_html
 
@@ -45,11 +57,11 @@ def fetch(c: Company) -> list[Job]:
     public = p.get("public") or f"https://{p['host']}/en-US/{p['site']}"
     seen, jobs = set(), []
     for q in p.get("queries", DEFAULT_QUERIES):
-        offset = 0
+        offset, total = 0, None
         while offset < MAX_PER_QUERY:
-            body = {"appliedFacets": p.get("india_facet", {}), "limit": PAGE,
-                    "offset": offset, "searchText": q}
-            data = post_json(base + "/jobs", body)
+            data = _search(base, p.get("india_facet", {}), q, offset)
+            if total is None:
+                total = data.get("total") or 0   # Workday sends total on the first page only
             posts = data.get("jobPostings", []) or []
             for j in posts:
                 path = j.get("externalPath", "")
@@ -74,6 +86,6 @@ def fetch(c: Company) -> list[Job]:
                                 posted=j.get("postedOn", ""), description=desc,
                                 source="workday"))
             offset += PAGE
-            if len(posts) < PAGE or offset >= (data.get("total") or 0):
+            if len(posts) < PAGE or offset >= total:
                 break
     return jobs
