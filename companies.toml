@@ -1,0 +1,1266 @@
+# Companies the job watch reads. One [[company]] block each.
+#
+# ats = greenhouse | lever | ashby | smartrecruiters | workable | recruitee | workday
+#       | eightfold | oracle | amazon | uber | atlassian
+#       | auto        (find the board by trying the slugs below, cached in state/discovered.json)
+#       | unsupported (no public feed; listed in the report with a careers link to check by hand)
+#
+# To fix a company the probe can't read: open its careers page in a browser.
+#   - URL on myworkdayjobs.com / myworkdaysite.com -> ats = "workday", url = "<that URL>"
+#   - boards.greenhouse.io/<slug> -> greenhouse; jobs.lever.co/<slug> -> lever;
+#     jobs.ashbyhq.com/<slug> -> ashby; jobs.smartrecruiters.com/<slug> -> smartrecruiters
+# Board names marked below were written from public knowledge and are checked by `python -m jobwatch probe`.
+
+[[company]]
+name = "Google"
+group = "US big tech, cloud, and product"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://www.google.com/about/careers/applications/jobs/results?location=India"
+
+[[company]]
+name = "Microsoft"
+group = "US big tech, cloud, and product"
+ats = "eightfold"
+host = "apply.careers.microsoft.com"
+domain = "microsoft.com"
+
+[[company]]
+name = "Amazon"
+group = "US big tech, cloud, and product"
+ats = "amazon"
+
+[[company]]
+name = "Apple"
+group = "US big tech, cloud, and product"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://jobs.apple.com/en-in/search?location=india-INDC"
+
+[[company]]
+name = "Meta"
+group = "US big tech, cloud, and product"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://www.metacareers.com/jobs?offices[0]=Bangalore%2C%20India"
+
+[[company]]
+name = "Netflix"
+group = "US big tech, cloud, and product"
+ats = "eightfold"
+host = "explore.jobs.netflix.net"
+domain = "netflix.com"
+
+[[company]]
+name = "Uber"
+group = "US big tech, cloud, and product"
+ats = "uber"
+
+[[company]]
+name = "Airbnb"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "airbnb"
+
+[[company]]
+name = "LinkedIn"
+group = "US big tech, cloud, and product"
+ats = "unsupported"
+note = "posts its jobs on linkedin.com only"
+careers = "https://www.linkedin.com/company/linkedin/jobs/"
+
+[[company]]
+name = "Atlassian"
+group = "US big tech, cloud, and product"
+ats = "atlassian"
+
+[[company]]
+name = "Stripe"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "stripe"
+
+[[company]]
+name = "Salesforce"
+group = "US big tech, cloud, and product"
+ats = "workday"
+url = "https://salesforce.wd12.myworkdayjobs.com/en-US/External_Career_Site"
+
+[[company]]
+name = "Adobe"
+group = "US big tech, cloud, and product"
+ats = "workday"
+url = "https://adobe.wd5.myworkdayjobs.com/en-US/external_experienced"
+
+[[company]]
+name = "Oracle"
+group = "US big tech, cloud, and product"
+ats = "oracle"
+host = "eeho.fa.us2.oraclecloud.com"
+site = "CX_45001"
+
+[[company]]
+name = "IBM"
+group = "US big tech, cloud, and product"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://www.ibm.com/careers/search?field_keyword_05[0]=India"
+
+[[company]]
+name = "Intuit"
+group = "US big tech, cloud, and product"
+ats = "workday"
+url = "https://intuit.wd1.myworkdayjobs.com/en-US/Intuit"
+
+[[company]]
+name = "ServiceNow"
+group = "US big tech, cloud, and product"
+ats = "smartrecruiters"
+slug = "ServiceNow"
+
+[[company]]
+name = "Workday"
+group = "US big tech, cloud, and product"
+ats = "workday"
+url = "https://workday.wd5.myworkdayjobs.com/en-US/Workday"
+
+[[company]]
+name = "Snowflake"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["snowflake", "snowflakecomputing"]
+
+[[company]]
+name = "Databricks"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "databricks"
+
+[[company]]
+name = "Datadog"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "datadog"
+
+[[company]]
+name = "Cloudflare"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "cloudflare"
+
+[[company]]
+name = "MongoDB"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "mongodb"
+
+[[company]]
+name = "Confluent"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["confluent"]
+
+[[company]]
+name = "HashiCorp"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["hashicorp"]
+
+[[company]]
+name = "Twilio"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "twilio"
+
+[[company]]
+name = "Shopify"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["shopify"]
+
+[[company]]
+name = "Spotify"
+group = "US big tech, cloud, and product"
+ats = "lever"
+slug = "spotify"
+
+[[company]]
+name = "Pinterest"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "pinterest"
+
+[[company]]
+name = "Dropbox"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "dropbox"
+
+[[company]]
+name = "Zoom"
+group = "US big tech, cloud, and product"
+ats = "workday"
+url = "https://zoom.wd5.myworkdayjobs.com/en-US/Zoom"
+
+[[company]]
+name = "DocuSign"
+group = "US big tech, cloud, and product"
+ats = "workday"
+url = "https://docusign.wd1.myworkdayjobs.com/en-US/DocuSign_Careers"
+
+[[company]]
+name = "Autodesk"
+group = "US big tech, cloud, and product"
+ats = "workday"
+url = "https://autodesk.wd1.myworkdayjobs.com/en-US/Ext"
+
+[[company]]
+name = "VMware"
+group = "US big tech, cloud, and product"
+ats = "unsupported"
+note = "now part of Broadcom; covered by the Broadcom entry"
+
+[[company]]
+name = "Cisco"
+group = "US big tech, cloud, and product"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://jobs.cisco.com/jobs/SearchJobs/?21178=%5B169482%5D"
+
+[[company]]
+name = "Juniper Networks"
+group = "US big tech, cloud, and product"
+ats = "unsupported"
+note = "now part of HPE; custom careers site"
+careers = "https://careers.hpe.com/us/en/search-results?keywords=India"
+
+[[company]]
+name = "Nvidia"
+group = "US big tech, cloud, and product"
+ats = "workday"
+url = "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite"
+
+[[company]]
+name = "Qualcomm"
+group = "US big tech, cloud, and product"
+ats = "eightfold"
+host = "careers.qualcomm.com"
+domain = "qualcomm.com"
+
+[[company]]
+name = "Intel"
+group = "US big tech, cloud, and product"
+ats = "workday"
+url = "https://intel.wd1.myworkdayjobs.com/en-US/External"
+
+[[company]]
+name = "AMD"
+group = "US big tech, cloud, and product"
+ats = "workday"
+url = "https://amd.wd1.myworkdayjobs.com/en-US/External"
+
+[[company]]
+name = "Micron"
+group = "US big tech, cloud, and product"
+ats = "eightfold"
+host = "micron.eightfold.ai"
+domain = "micron.com"
+
+[[company]]
+name = "Texas Instruments"
+group = "US big tech, cloud, and product"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://careers.ti.com/"
+
+[[company]]
+name = "Broadcom"
+group = "US big tech, cloud, and product"
+ats = "workday"
+url = "https://broadcom.wd1.myworkdayjobs.com/en-US/External_Career"
+
+[[company]]
+name = "Arista Networks"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["arista", "aristanetworks"]
+careers = "https://www.arista.com/en/careers/job-openings"
+
+[[company]]
+name = "Palo Alto Networks"
+group = "US big tech, cloud, and product"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://jobs.paloaltonetworks.com/en/search-jobs/India"
+
+[[company]]
+name = "CrowdStrike"
+group = "US big tech, cloud, and product"
+ats = "workday"
+url = "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers"
+
+[[company]]
+name = "Zscaler"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["zscaler"]
+
+[[company]]
+name = "Okta"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "okta"
+
+[[company]]
+name = "Splunk"
+group = "US big tech, cloud, and product"
+ats = "unsupported"
+note = "now part of Cisco; covered by the Cisco careers page"
+
+[[company]]
+name = "Elastic"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "elastic"
+
+[[company]]
+name = "Unity"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["unity3d", "unity"]
+
+[[company]]
+name = "Roblox"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "roblox"
+
+[[company]]
+name = "Figma"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "figma"
+
+[[company]]
+name = "Notion"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["notion"]
+
+[[company]]
+name = "Rippling"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["rippling"]
+
+[[company]]
+name = "Brex"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "brex"
+
+[[company]]
+name = "Plaid"
+group = "US big tech, cloud, and product"
+ats = "lever"
+slug = "plaid"
+
+[[company]]
+name = "Coinbase"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "coinbase"
+
+[[company]]
+name = "Robinhood"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "robinhood"
+
+[[company]]
+name = "Zendesk"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["zendesk"]
+
+[[company]]
+name = "HubSpot"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["hubspot", "hubspotjobs"]
+
+[[company]]
+name = "Asana"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "asana"
+
+[[company]]
+name = "PagerDuty"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "pagerduty"
+
+[[company]]
+name = "Grafana Labs"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "grafanalabs"
+
+[[company]]
+name = "Nutanix"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["nutanix"]
+
+[[company]]
+name = "Pure Storage"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "purestorage"
+
+[[company]]
+name = "NetApp"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["netapp"]
+
+[[company]]
+name = "Akamai"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["akamai"]
+
+[[company]]
+name = "Fortinet"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["fortinet"]
+
+[[company]]
+name = "Check Point"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["checkpoint", "checkpointsoftware"]
+
+[[company]]
+name = "SentinelOne"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["sentinelone", "sentinellabs"]
+
+[[company]]
+name = "Rubrik"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "rubrik"
+
+[[company]]
+name = "Commvault"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["commvault"]
+
+[[company]]
+name = "Wix"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["wix", "wix2"]
+
+[[company]]
+name = "Canva"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["canva"]
+
+[[company]]
+name = "Miro"
+group = "US big tech, cloud, and product"
+ats = "auto"
+slugs = ["miro", "realtimeboardglobal"]
+
+[[company]]
+name = "Grammarly"
+group = "US big tech, cloud, and product"
+ats = "greenhouse"
+slug = "grammarly"
+
+[[company]]
+name = "GitLab"
+group = "Developer tools, infrastructure, and other product"
+ats = "greenhouse"
+slug = "gitlab"
+
+[[company]]
+name = "Docker"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["docker"]
+
+[[company]]
+name = "JFrog"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["jfrog"]
+
+[[company]]
+name = "Snyk"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["snyk"]
+
+[[company]]
+name = "Temporal"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["temporaltechnologies", "temporal"]
+
+[[company]]
+name = "Vercel"
+group = "Developer tools, infrastructure, and other product"
+ats = "greenhouse"
+slug = "vercel"
+
+[[company]]
+name = "Supabase"
+group = "Developer tools, infrastructure, and other product"
+ats = "ashby"
+slug = "supabase"
+
+[[company]]
+name = "Dynatrace"
+group = "Developer tools, infrastructure, and other product"
+ats = "smartrecruiters"
+slug = "Dynatrace"
+
+[[company]]
+name = "New Relic"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["newrelic"]
+
+[[company]]
+name = "Cohesity"
+group = "Developer tools, infrastructure, and other product"
+ats = "greenhouse"
+slug = "cohesity"
+
+[[company]]
+name = "Lyft"
+group = "Developer tools, infrastructure, and other product"
+ats = "greenhouse"
+slug = "lyft"
+
+[[company]]
+name = "DoorDash"
+group = "Developer tools, infrastructure, and other product"
+ats = "greenhouse"
+slug = "doordashusa"
+
+[[company]]
+name = "Instacart"
+group = "Developer tools, infrastructure, and other product"
+ats = "greenhouse"
+slug = "instacart"
+
+[[company]]
+name = "Booking.com"
+group = "Developer tools, infrastructure, and other product"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://jobs.booking.com/booking/jobs?location=India"
+
+[[company]]
+name = "Agoda"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["agoda"]
+careers = "https://careersatagoda.com/"
+
+[[company]]
+name = "Thoughtworks"
+group = "Developer tools, infrastructure, and other product"
+ats = "greenhouse"
+slug = "thoughtworks"
+
+[[company]]
+name = "Sprinklr"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["sprinklr"]
+
+[[company]]
+name = "Yellow.ai"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["yellowai", "yellow"]
+
+[[company]]
+name = "Observe.AI"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["observeai", "observe-ai"]
+
+[[company]]
+name = "Hasura"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["hasura"]
+
+[[company]]
+name = "Atlan"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["atlan"]
+
+[[company]]
+name = "Sarvam AI"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["sarvam", "sarvamai"]
+
+[[company]]
+name = "Krutrim"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["krutrim", "olakrutrim"]
+
+[[company]]
+name = "Deel"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["deel"]
+
+[[company]]
+name = "Gusto"
+group = "Developer tools, infrastructure, and other product"
+ats = "greenhouse"
+slug = "gusto"
+
+[[company]]
+name = "Chime"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["chime"]
+
+[[company]]
+name = "Affirm"
+group = "Developer tools, infrastructure, and other product"
+ats = "greenhouse"
+slug = "affirm"
+
+[[company]]
+name = "Block"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["block", "squareup"]
+
+[[company]]
+name = "Toast"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["toast"]
+
+[[company]]
+name = "Adyen"
+group = "Developer tools, infrastructure, and other product"
+ats = "greenhouse"
+slug = "adyen"
+
+[[company]]
+name = "Revolut"
+group = "Developer tools, infrastructure, and other product"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://www.revolut.com/careers/?city=India"
+
+[[company]]
+name = "Wise"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["wise", "transferwise"]
+
+[[company]]
+name = "Klarna"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["klarna"]
+
+[[company]]
+name = "Monzo"
+group = "Developer tools, infrastructure, and other product"
+ats = "greenhouse"
+slug = "monzo"
+
+[[company]]
+name = "Nykaa"
+group = "Developer tools, infrastructure, and other product"
+ats = "auto"
+slugs = ["nykaa"]
+
+[[company]]
+name = "Flipkart"
+group = "Indian product, internet, and fintech"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://www.flipkartcareers.com/#!/joblist"
+
+[[company]]
+name = "Swiggy"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["swiggy"]
+careers = "https://careers.swiggy.com/"
+
+[[company]]
+name = "Eternal (Zomato)"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["zomato", "eternal"]
+careers = "https://www.eternal.com/careers"
+
+[[company]]
+name = "Razorpay"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["razorpaysoftwareprivatelimited", "razorpay"]
+
+[[company]]
+name = "PhonePe"
+group = "Indian product, internet, and fintech"
+ats = "greenhouse"
+slug = "phonepe"
+
+[[company]]
+name = "CRED"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["cred"]
+
+[[company]]
+name = "Zerodha"
+group = "Indian product, internet, and fintech"
+ats = "unsupported"
+note = "hires through its own site"
+careers = "https://careers.zerodha.com/"
+
+[[company]]
+name = "Meesho"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["meesho"]
+
+[[company]]
+name = "Myntra"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["myntra"]
+careers = "https://careers.myntra.com/"
+
+[[company]]
+name = "Paytm"
+group = "Indian product, internet, and fintech"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://paytm.com/careers/"
+
+[[company]]
+name = "Ola"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["olacabs", "ola", "olaelectric"]
+
+[[company]]
+name = "Dream11"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["dreamsports", "dream11"]
+
+[[company]]
+name = "Freshworks"
+group = "Indian product, internet, and fintech"
+ats = "smartrecruiters"
+slug = "freshworks"
+
+[[company]]
+name = "Zoho"
+group = "Indian product, internet, and fintech"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://careers.zohocorp.com/jobs/Careers"
+
+[[company]]
+name = "Postman"
+group = "Indian product, internet, and fintech"
+ats = "greenhouse"
+slug = "postman"
+
+[[company]]
+name = "BrowserStack"
+group = "Indian product, internet, and fintech"
+ats = "greenhouse"
+slug = "browserstack"
+
+[[company]]
+name = "Chargebee"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["chargebee"]
+
+[[company]]
+name = "Druva"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["druva"]
+
+[[company]]
+name = "Unacademy"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["unacademy"]
+
+[[company]]
+name = "Lenskart"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["lenskart"]
+
+[[company]]
+name = "Zepto"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["zepto", "zeptonow"]
+
+[[company]]
+name = "Groww"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["groww", "growwin"]
+
+[[company]]
+name = "Juspay"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["juspay"]
+
+[[company]]
+name = "Pine Labs"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["pinelabs"]
+
+[[company]]
+name = "Info Edge (Naukri)"
+group = "Indian product, internet, and fintech"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://careers.infoedge.in/"
+
+[[company]]
+name = "MakeMyTrip"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["makemytrip"]
+careers = "https://careers.makemytrip.com/"
+
+[[company]]
+name = "PB Fintech (PolicyBazaar)"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["policybazaar", "pbfintech"]
+
+[[company]]
+name = "Delhivery"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["delhivery"]
+
+[[company]]
+name = "Urban Company"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["urbancompany", "urbanclap"]
+
+[[company]]
+name = "Cars24"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["cars24"]
+
+[[company]]
+name = "Ather Energy"
+group = "Indian product, internet, and fintech"
+ats = "auto"
+slugs = ["atherenergy", "ather"]
+
+[[company]]
+name = "Goldman Sachs"
+group = "Finance, trading, and payments"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://higher.gs.com/results?LOCATION=Bengaluru|Hyderabad"
+
+[[company]]
+name = "Morgan Stanley"
+group = "Finance, trading, and payments"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://morganstanley.eightfold.ai/careers?location=India"
+
+[[company]]
+name = "JPMorgan Chase"
+group = "Finance, trading, and payments"
+ats = "oracle"
+host = "jpmc.fa.oraclecloud.com"
+site = "CX_1001"
+
+[[company]]
+name = "Citi"
+group = "Finance, trading, and payments"
+ats = "workday"
+url = "https://citi.wd5.myworkdayjobs.com/en-US/2"
+
+[[company]]
+name = "Bank of America"
+group = "Finance, trading, and payments"
+ats = "workday"
+url = "https://ghr.wd1.myworkdayjobs.com/en-US/Lateral-US"
+
+[[company]]
+name = "Deutsche Bank"
+group = "Finance, trading, and payments"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://careers.db.com/professionals/search-roles/#/professional/results/?country=India"
+
+[[company]]
+name = "Barclays"
+group = "Finance, trading, and payments"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://search.jobs.barclays/search-jobs/India"
+
+[[company]]
+name = "UBS"
+group = "Finance, trading, and payments"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://www.ubs.com/global/en/careers/search-jobs.html"
+
+[[company]]
+name = "Wells Fargo"
+group = "Finance, trading, and payments"
+ats = "workday"
+url = "https://wd1.myworkdaysite.com/en-US/recruiting/wf/WellsFargoJobs"
+
+[[company]]
+name = "American Express"
+group = "Finance, trading, and payments"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://aexp.eightfold.ai/careers?location=India"
+
+[[company]]
+name = "Visa"
+group = "Finance, trading, and payments"
+ats = "smartrecruiters"
+slug = "Visa"
+
+[[company]]
+name = "Mastercard"
+group = "Finance, trading, and payments"
+ats = "workday"
+url = "https://mastercard.wd1.myworkdayjobs.com/en-US/CorporateCareers"
+
+[[company]]
+name = "PayPal"
+group = "Finance, trading, and payments"
+ats = "workday"
+url = "https://paypal.wd1.myworkdayjobs.com/en-US/jobs"
+
+[[company]]
+name = "Fidelity"
+group = "Finance, trading, and payments"
+ats = "workday"
+url = "https://fmr.wd1.myworkdayjobs.com/en-US/FidelityCareers"
+
+[[company]]
+name = "Nasdaq"
+group = "Finance, trading, and payments"
+ats = "workday"
+url = "https://nasdaq.wd1.myworkdayjobs.com/en-US/Global_External_Site"
+
+[[company]]
+name = "Bloomberg"
+group = "Finance, trading, and payments"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://bloomberg.avature.net/careers"
+
+[[company]]
+name = "Two Sigma"
+group = "Finance, trading, and payments"
+ats = "unsupported"
+note = "custom careers site, no India engineering hiring found"
+careers = "https://careers.twosigma.com/careers/SearchJobs"
+
+[[company]]
+name = "Jane Street"
+group = "Finance, trading, and payments"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://www.janestreet.com/join-jane-street/open-roles/"
+
+[[company]]
+name = "Citadel"
+group = "Finance, trading, and payments"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://www.citadel.com/careers/open-opportunities/"
+
+[[company]]
+name = "Optiver"
+group = "Finance, trading, and payments"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://optiver.com/working-at-optiver/career-opportunities/"
+
+[[company]]
+name = "D. E. Shaw"
+group = "Finance, trading, and payments"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://www.deshawindia.com/careers"
+
+[[company]]
+name = "Graviton Research Capital"
+group = "Finance, trading, and payments"
+ats = "auto"
+slugs = ["gravitonresearchcapital", "graviton"]
+careers = "https://www.gravitontrading.com/careers.html"
+
+[[company]]
+name = "Tower Research"
+group = "Finance, trading, and payments"
+ats = "greenhouse"
+slug = "towerresearchcapital"
+
+[[company]]
+name = "Hudson River Trading"
+group = "Finance, trading, and payments"
+ats = "greenhouse"
+slug = "wehrtyou"
+
+[[company]]
+name = "Point72"
+group = "Finance, trading, and payments"
+ats = "auto"
+slugs = ["point72"]
+
+[[company]]
+name = "Millennium"
+group = "Finance, trading, and payments"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://www.mlp.com/careers/"
+
+[[company]]
+name = "Walmart Global Tech"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://walmart.wd5.myworkdayjobs.com/en-US/WalmartExternal"
+
+[[company]]
+name = "Target"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://target.wd5.myworkdayjobs.com/en-US/targetcareers"
+
+[[company]]
+name = "Expedia Group"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://careers.expediagroup.com/jobs/?location=India"
+
+[[company]]
+name = "Philips"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://philips.wd3.myworkdayjobs.com/en-US/jobs-and-careers"
+
+[[company]]
+name = "Siemens"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://jobs.siemens.com/careers?location=India"
+
+[[company]]
+name = "Bosch"
+group = "Global capability centers, hardware, and enterprise"
+ats = "smartrecruiters"
+slug = "BoschGroup"
+
+[[company]]
+name = "SAP"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://jobs.sap.com/search/?locationsearch=India"
+
+[[company]]
+name = "Capital One"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://capitalone.wd12.myworkdayjobs.com/en-US/Capital_One"
+
+[[company]]
+name = "Synopsys"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://careers.synopsys.com/search-jobs/India"
+
+[[company]]
+name = "Cadence"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://cadence.wd1.myworkdayjobs.com/en-US/External_Careers"
+
+[[company]]
+name = "Dell"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://dell.wd1.myworkdayjobs.com/en-US/External"
+
+[[company]]
+name = "HP"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://hp.wd5.myworkdayjobs.com/en-US/ExternalCareerSite"
+
+[[company]]
+name = "Nokia"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://jobs.nokia.com/en/sites/CX_1/jobs?location=India"
+
+[[company]]
+name = "Ericsson"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://jobs.ericsson.com/careers?location=India"
+
+[[company]]
+name = "Home Depot"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://careers.homedepot.com/job-search-results/?location=India"
+
+[[company]]
+name = "Lowe's"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://talent.lowes.com/in/en"
+
+[[company]]
+name = "Costco"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://careers.costco.com/"
+
+[[company]]
+name = "Mercedes-Benz R&D"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://jobs.mercedes-benz.com/en?location=India"
+
+[[company]]
+name = "Thomson Reuters"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site"
+
+[[company]]
+name = "McAfee"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://mcafee.wd1.myworkdayjobs.com/en-US/External"
+
+[[company]]
+name = "Samsung R&D"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://research.samsung.com/careers"
+
+[[company]]
+name = "Arm"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://arm.wd1.myworkdayjobs.com/en-US/Careers"
+
+[[company]]
+name = "Marvell"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://marvell.wd1.myworkdayjobs.com/en-US/MarvellCareers"
+
+[[company]]
+name = "Ansys"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "now part of Synopsys; covered by the Synopsys entry"
+
+[[company]]
+name = "PTC"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://ptc.wd1.myworkdayjobs.com/en-US/PTC"
+
+[[company]]
+name = "Lenovo"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://jobs.lenovo.com/en_US/careers/SearchJobs/?listFilterMode=1&locationCountry=India"
+
+[[company]]
+name = "Sony"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://www.sony.co.in/en/electronics/careers"
+
+[[company]]
+name = "Hitachi"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://hitachi.wd1.myworkdayjobs.com/en-US/hitachi"
+
+[[company]]
+name = "Amdocs"
+group = "Global capability centers, hardware, and enterprise"
+ats = "workday"
+url = "https://amdocs.wd3.myworkdayjobs.com/en-US/Amdocs"
+
+[[company]]
+name = "Ford"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/"
+
+[[company]]
+name = "Honeywell"
+group = "Global capability centers, hardware, and enterprise"
+ats = "unsupported"
+note = "custom careers site, no public feed"
+careers = "https://careers.honeywell.com/us/en/search-results?location=India"

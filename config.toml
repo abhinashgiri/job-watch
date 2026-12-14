@@ -1,0 +1,23 @@
+# Job watch settings. Push secrets are NOT here; they come from environment
+# variables (see README).
+
+state_dir = "state"
+
+[filters]
+# Titles with no level ("Software Engineer, Payments") are kept, because many
+# companies post SDE2-level roles that way. Set false for fewer, sharper alerts.
+allow_unlevelled = true
+# Staff / Principal / Architect titles are skipped by default.
+allow_staff = false
+# true = only titles that name backend/platform/infra/SRE/DevOps work.
+# false also keeps general "Senior Software Engineer" titles.
+require_role_word = false
+# Extra regexes, case-insensitive.
+extra_exclude = []
+extra_include = []
+
+[score]
+# Put a plain-text copy of your resume here to switch on match scores.
+resume = "state/resume.txt"
+# Only alert on jobs at or above this score once scoring is on (0 = alert on all).
+min_score = 0

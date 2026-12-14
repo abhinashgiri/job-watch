@@ -1,0 +1,89 @@
+"""End-to-end run with fake adapters: filter, dedupe, bootstrap, alert-on-success-only."""
+import json
+import os
+import shutil
+import tempfile
+import unittest
+from unittest import mock
+
+from jobwatch import runner
+from jobwatch.models import Job
+
+COMPANIES = '''
+[[company]]
+name = "Acme"
+ats = "fake"
+
+[[company]]
+name = "Broken"
+ats = "fake_broken"
+
+[[company]]
+name = "Hand"
+ats = "unsupported"
+careers = "https://hand.example/careers"
+'''
+
+
+def fake(c):
+    return [Job(c.name, "Senior Backend Engineer", "https://a/1", ["Bengaluru"], "1"),
+            Job(c.name, "Senior Frontend Engineer", "https://a/2", ["Bengaluru"], "2"),
+            Job(c.name, "Senior Backend Engineer", "https://a/3", ["London"], "3")]
+
+
+def broken(c):
+    raise RuntimeError("HTTP 404")
+
+
+class RunnerTests(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp()
+        shutil.copy(os.path.join(os.path.dirname(__file__), "..", "config.toml"), self.root)
+        with open(os.path.join(self.root, "companies.toml"), "w") as f:
+            f.write(COMPANIES)
+        self.adapters = mock.patch.dict(runner.ADAPTERS, {"fake": fake, "fake_broken": broken})
+        self.adapters.start()
+
+    def tearDown(self):
+        self.adapters.stop()
+        shutil.rmtree(self.root)
+
+    def test_flow(self):
+        with mock.patch.object(runner.notify, "send", return_value=["ntfy"]) as send:
+            rr = runner.run(self.root)
+            self.assertEqual([j.url for j in rr.new], ["https://a/1"])
+            self.assertTrue(rr.bootstrap)
+            title, body = send.call_args[0][:2]
+            self.assertIn("Job watch is live", title)
+            self.assertIn("pay unlisted", body)
+            report = json.load(open(os.path.join(self.root, "state", "last_run.json")))
+            self.assertEqual(report["readable"], ["Acme"])
+            self.assertEqual({u["company"] for u in report["unreadable"]}, {"Broken", "Hand"})
+            # second run: nothing new, no alert
+            rr2 = runner.run(self.root)
+            self.assertEqual(rr2.new, [])
+            self.assertEqual(send.call_count, 1)
+
+    def test_failed_push_keeps_job_new(self):
+        with mock.patch.object(runner.notify, "send", return_value=[]):
+            runner.run(self.root)
+        with mock.patch.object(runner.notify, "send", return_value=["ntfy"]) as send:
+            rr = runner.run(self.root)
+        self.assertEqual(len(rr.new), 1)
+        send.assert_called_once()
+
+    def test_scoring(self):
+        with open(os.path.join(self.root, "state_resume.txt"), "w") as f:
+            f.write("Go Kafka Kubernetes AWS")
+        with open(os.path.join(self.root, "config.toml"), "a") as f:
+            pass
+        from jobwatch.score import Scorer
+        s = Scorer(os.path.join(self.root, "state_resume.txt"))
+        j = Job("A", "Senior Backend Engineer", "u", ["Pune"], description="We use Go, Kafka and Java")
+        score, skills = s.score(j)
+        self.assertEqual(skills, ["go", "kafka"])
+        self.assertEqual(score, 67)
+
+
+if __name__ == "__main__":
+    unittest.main()
