@@ -145,7 +145,7 @@ class RunnerTests(unittest.TestCase):
         with open(os.path.join(self.root, "config.toml"), "a") as f:
             pass
         cfg = open(os.path.join(self.root, "config.toml")).read()
-        cfg = cfg.replace("daily_limit = 20", "daily_limit = 1")
+        cfg = cfg.replace("per_run_limit = 20", "per_run_limit = 1")
         cfg = cfg.replace('"Nykaa",', '"Nykaa", "Acme",')
         open(os.path.join(self.root, "config.toml"), "w").write(cfg)
         with open(os.path.join(self.root, "companies.toml"), "a") as f:
@@ -162,11 +162,11 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(len([u for u in by if u.startswith("https://Other")]), 1)
         self.assertEqual(rr.over_limit, 1)
         self.assertTrue(any(c[0][0].startswith("* ") for c in send.call_args_list))
-        # the day's limit is used up: the next run holds back other companies' new roles
+        # the limit is per run: the next run can send another role from other companies
         runner.ADAPTERS["fake"] = lambda c: jobs(c) + [Job(c.name, "Senior SRE", f"https://{c.name}/3", ["Pune"], "3")]
         with mock.patch.object(runner.notify, "send", return_value=["ntfy"]):
             rr2 = runner.run(self.root)
-        self.assertEqual(sorted(j.url for j in rr2.new), ["https://Acme/3"])
+        self.assertEqual(sorted(j.url for j in rr2.new), ["https://Acme/3", "https://Other/3"])
 
 
 if __name__ == "__main__":

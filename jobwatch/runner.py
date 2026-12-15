@@ -20,7 +20,6 @@ from .score import Scorer
 from .store import SeenStore
 
 MAX_JOB_PUSHES = 40     # safety cap per run (ntfy rate limit); anything past it goes in one summary push
-IST = timezone(timedelta(hours=5, minutes=30))
 FILTER_KEYS = ("allow_unlevelled", "allow_staff", "require_role_word")
 
 
@@ -52,7 +51,7 @@ class RunResult:
     too_senior: int = 0
     first_read: list[str] = field(default_factory=list)
     top: set = field(default_factory=set)        # companies whose roles always alert
-    over_limit: int = 0                          # other roles held back by the daily limit
+    over_limit: int = 0                          # other roles held back by the per-run limit
 
 
 def _fetch_one(c: Company, disc: Discovery) -> tuple[CompanyResult, list[Job]]:
@@ -102,18 +101,6 @@ def top_companies(cfg: dict, companies: list[Company]) -> set[str]:
     sl = cfg.get("shortlist", {})
     groups = set(sl.get("groups", []))
     return set(sl.get("companies", [])) | {c.name for c in companies if c.group in groups}
-
-
-def _load_daily(path: str) -> dict:
-    today = datetime.now(IST).strftime("%Y-%m-%d")
-    try:
-        with open(path, encoding="utf-8") as f:
-            d = json.load(f)
-        if d.get("date") == today:
-            return d
-    except (OSError, ValueError):
-        pass
-    return {"date": today, "count": 0}
 
 
 def _load_readable(path: str, store: SeenStore) -> set[str]:
@@ -204,29 +191,22 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
               and (rr.scores[j.key]["score"] is None or rr.scores[j.key]["score"] >= min_score)]
     rr.new.sort(key=lambda j: (-(rr.scores[j.key]["score"] or -1), j.company, j.title))
 
-    # Roles at top companies always alert. Other roles share a daily limit
-    # (IST day), best fit first; the rest are recorded quietly.
+    # Roles at top companies always alert. Other companies' roles are limited
+    # per run (one run an hour), best fit first; the rest are recorded quietly.
     rr.top = top_companies(cfg, companies)
-    limit = cfg.get("alerts", {}).get("daily_limit")
-    daily_path = os.path.join(state, "daily.json")
-    daily = _load_daily(daily_path)
-    others_sent = 0
+    limit = cfg.get("alerts", {}).get("per_run_limit")
     if limit is not None:
-        room = max(0, limit - daily["count"])
-        keep, held = [], []
+        keep, held, room = [], [], limit
         for j in rr.new:
             if j.company in rr.top:
                 keep.append(j)
             elif room > 0:
                 keep.append(j)
                 room -= 1
-                others_sent += 1
             else:
                 held.append(j)
         rr.new, rr.over_limit = keep, len(held)
         rr.seeded += held
-    else:
-        others_sent = sum(1 for j in rr.new if j.company not in rr.top)
 
     if rr.new and notify_on:
         rr.notified = send_pushes(format_alerts(rr))
@@ -240,10 +220,7 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
             store.add(j, alerted=False)
         store.prune()
         store.save()
-        if rr.notified and others_sent:
-            daily["count"] += others_sent
-            with open(daily_path, "w", encoding="utf-8") as f:
-                json.dump(daily, f)
+
         _save_readable(readable_path, known | set(ok_keys.values()))
     if save_meta:
         disc.save()
@@ -305,7 +282,7 @@ def write_report(path: str, rr: RunResult) -> None:
         "first_read": rr.first_read,
         "seeded": len(rr.seeded),
         "too_senior": rr.too_senior,
-        "over_daily_limit": rr.over_limit,
+        "over_limit": rr.over_limit,
         "notified": rr.notified,
         "readable": sorted([c.name for c in rr.companies if c.ok]),
         "unreadable": sorted([{"company": c.name, "why": c.error, "careers": c.careers}

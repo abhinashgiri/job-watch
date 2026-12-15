@@ -119,5 +119,5 @@ Actions > job-watch > Run workflow > mode `run`.
 
 Roles at the companies and groups listed in `[shortlist]` in `config.toml`
 (large global companies and the Indian groups) always alert, marked with `*`.
-Roles at every other company share `[alerts] daily_limit` alerts per IST day,
-best fit first; the rest are recorded quietly and not sent later.
+Roles at every other company are limited to `[alerts] per_run_limit` (20)
+per hourly run, best fit first; the rest are recorded quietly and not sent later.
