@@ -114,3 +114,10 @@ themselves going: a run started by hand with mode `run` checks the boards,
 then waits for the next :43 past the hour IST and starts the next run. If the
 chain ever stops (for example after a GitHub outage), start it again from
 Actions > job-watch > Run workflow > mode `run`.
+
+## How many alerts
+
+Roles at the companies and groups listed in `[shortlist]` in `config.toml`
+(large global companies and the Indian groups) always alert, marked with `*`.
+Roles at every other company share `[alerts] daily_limit` alerts per IST day,
+best fit first; the rest are recorded quietly and not sent later.

@@ -6,7 +6,7 @@ import os
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from . import notify
 from .adapters import ADAPTERS
@@ -19,7 +19,8 @@ from .registry import load_companies, load_config
 from .score import Scorer
 from .store import SeenStore
 
-MAX_JOB_PUSHES = 10     # one push per role, best fit first; the rest go in one summary push
+MAX_JOB_PUSHES = 40     # safety cap per run (ntfy rate limit); anything past it goes in one summary push
+IST = timezone(timedelta(hours=5, minutes=30))
 FILTER_KEYS = ("allow_unlevelled", "allow_staff", "require_role_word")
 
 
@@ -50,6 +51,8 @@ class RunResult:
     seeded: list[Job] = field(default_factory=list)
     too_senior: int = 0
     first_read: list[str] = field(default_factory=list)
+    top: set = field(default_factory=set)        # companies whose roles always alert
+    over_limit: int = 0                          # other roles held back by the daily limit
 
 
 def _fetch_one(c: Company, disc: Discovery) -> tuple[CompanyResult, list[Job]]:
@@ -92,6 +95,25 @@ def _max_years(cfg: dict, profile_path: str) -> float | None:
         except Exception:
             pass
     return float(val) if val is not None else None
+
+
+def top_companies(cfg: dict, companies: list[Company]) -> set[str]:
+    """Companies listed (by name or group) in [shortlist]; their roles always alert."""
+    sl = cfg.get("shortlist", {})
+    groups = set(sl.get("groups", []))
+    return set(sl.get("companies", [])) | {c.name for c in companies if c.group in groups}
+
+
+def _load_daily(path: str) -> dict:
+    today = datetime.now(IST).strftime("%Y-%m-%d")
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+        if d.get("date") == today:
+            return d
+    except (OSError, ValueError):
+        pass
+    return {"date": today, "count": 0}
 
 
 def _load_readable(path: str, store: SeenStore) -> set[str]:
@@ -182,6 +204,30 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
               and (rr.scores[j.key]["score"] is None or rr.scores[j.key]["score"] >= min_score)]
     rr.new.sort(key=lambda j: (-(rr.scores[j.key]["score"] or -1), j.company, j.title))
 
+    # Roles at top companies always alert. Other roles share a daily limit
+    # (IST day), best fit first; the rest are recorded quietly.
+    rr.top = top_companies(cfg, companies)
+    limit = cfg.get("alerts", {}).get("daily_limit")
+    daily_path = os.path.join(state, "daily.json")
+    daily = _load_daily(daily_path)
+    others_sent = 0
+    if limit is not None:
+        room = max(0, limit - daily["count"])
+        keep, held = [], []
+        for j in rr.new:
+            if j.company in rr.top:
+                keep.append(j)
+            elif room > 0:
+                keep.append(j)
+                room -= 1
+                others_sent += 1
+            else:
+                held.append(j)
+        rr.new, rr.over_limit = keep, len(held)
+        rr.seeded += held
+    else:
+        others_sent = sum(1 for j in rr.new if j.company not in rr.top)
+
     if rr.new and notify_on:
         rr.notified = send_pushes(format_alerts(rr))
 
@@ -194,6 +240,10 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
             store.add(j, alerted=False)
         store.prune()
         store.save()
+        if rr.notified and others_sent:
+            daily["count"] += others_sent
+            with open(daily_path, "w", encoding="utf-8") as f:
+                json.dump(daily, f)
         _save_readable(readable_path, known | set(ok_keys.values()))
     if save_meta:
         disc.save()
@@ -209,7 +259,8 @@ def job_push(rr: RunResult, j: Job, rank: str = "") -> tuple[str, str, str]:
     top skills. Tapping the push (or its Apply button) opens the posting."""
     info = rr.scores.get(j.key, {})
     fit = f"{info['score']}% " if info.get("score") is not None else ""
-    title = f"{rank}{fit}{j.company}".strip()
+    star = "* " if j.company in rr.top else ""
+    title = f"{rank}{star}{fit}{j.company}".strip()
     yrs = f"{info['years']:g}+ yrs" if info.get("years") is not None else ""
     age = info.get("age_h")
     when = "" if age is None else ("new" if age < 1 else f"{round(age)}h ago" if age < 48 else f"{round(age / 24)}d ago")
@@ -222,12 +273,12 @@ def job_push(rr: RunResult, j: Job, rank: str = "") -> tuple[str, str, str]:
 
 
 def format_alerts(rr: RunResult) -> list[tuple[str, str, str]]:
-    """One push per new role (best fit first), plus one summary if there are more."""
+    """One push per new role (best fit first), plus one summary past the safety cap."""
     pushes = [job_push(rr, j) for j in rr.new[:MAX_JOB_PUSHES]]
     rest = rr.new[MAX_JOB_PUSHES:]
     if rest:
         names = ", ".join(dict.fromkeys(j.company for j in rest))
-        pushes.append((f"{len(rest)} more new roles, lower fit", names[:180], rest[0].url))
+        pushes.append((f"{len(rest)} more new roles", names[:180], rest[0].url))
     return pushes
 
 
@@ -254,6 +305,7 @@ def write_report(path: str, rr: RunResult) -> None:
         "first_read": rr.first_read,
         "seeded": len(rr.seeded),
         "too_senior": rr.too_senior,
+        "over_daily_limit": rr.over_limit,
         "notified": rr.notified,
         "readable": sorted([c.name for c in rr.companies if c.ok]),
         "unreadable": sorted([{"company": c.name, "why": c.error, "careers": c.careers}

@@ -33,6 +33,10 @@ min_score = 0
 # Hourly alerts skip roles whose board says they were posted longer ago than
 # this. Roles with no posted date are still sent, since they just appeared.
 max_age_hours = 36
+# Roles at the companies and groups in [shortlist] below always alert. Roles
+# at every other company share this many alerts per day (IST), best fit first
+# within each run; the rest are recorded quietly.
+daily_limit = 20
 
 [shortlist]
 # `python -m jobwatch shortlist` sends the best-fit roles posted within

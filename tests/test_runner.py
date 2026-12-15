@@ -141,5 +141,33 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(runner.run(self.root).new, [])
 
 
+    def test_daily_limit_spares_top_companies(self):
+        with open(os.path.join(self.root, "config.toml"), "a") as f:
+            pass
+        cfg = open(os.path.join(self.root, "config.toml")).read()
+        cfg = cfg.replace("daily_limit = 20", "daily_limit = 1")
+        cfg = cfg.replace('"Nykaa",', '"Nykaa", "Acme",')
+        open(os.path.join(self.root, "config.toml"), "w").write(cfg)
+        with open(os.path.join(self.root, "companies.toml"), "a") as f:
+            f.write('\n[[company]]\nname = "Other"\nats = "fake"\n')
+
+        def jobs(c):
+            return [Job(c.name, "Senior Backend Engineer", f"https://{c.name}/1", ["Bengaluru"], "1"),
+                    Job(c.name, "SDE 2, Backend", f"https://{c.name}/2", ["Pune"], "2")]
+        runner.ADAPTERS["fake"] = jobs
+        with mock.patch.object(runner.notify, "send", return_value=["ntfy"]) as send:
+            rr = runner.run(self.root)
+        by = sorted(j.url for j in rr.new)
+        self.assertEqual([u for u in by if u.startswith("https://Acme")], ["https://Acme/1", "https://Acme/2"])
+        self.assertEqual(len([u for u in by if u.startswith("https://Other")]), 1)
+        self.assertEqual(rr.over_limit, 1)
+        self.assertTrue(any(c[0][0].startswith("* ") for c in send.call_args_list))
+        # the day's limit is used up: the next run holds back other companies' new roles
+        runner.ADAPTERS["fake"] = lambda c: jobs(c) + [Job(c.name, "Senior SRE", f"https://{c.name}/3", ["Pune"], "3")]
+        with mock.patch.object(runner.notify, "send", return_value=["ntfy"]):
+            rr2 = runner.run(self.root)
+        self.assertEqual(sorted(j.url for j in rr2.new), ["https://Acme/3"])
+
+
 if __name__ == "__main__":
     unittest.main()

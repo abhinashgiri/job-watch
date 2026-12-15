@@ -91,6 +91,8 @@ def main(argv=None) -> int:
     print(f"companies read: {len(ok)}/{len(rr.companies)}   matches: {len(rr.matches)}   new: {len(rr.new)}")
     if rr.too_senior:
         print(f"skipped for asking more years than your limit: {rr.too_senior}")
+    if rr.over_limit:
+        print(f"held back by the daily limit (not top companies): {rr.over_limit}")
     if rr.first_read:
         print(f"read for the first time (openings recorded quietly, {len(rr.seeded)} jobs): "
               + ", ".join(rr.first_read))
