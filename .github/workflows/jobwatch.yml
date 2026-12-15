@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "probe = report which companies can be read (no alert); run = alert on new jobs"
+        description: "probe = which companies can be read; run = alert on new jobs; shortlist = push the best-fit open roles"
         default: probe
         type: choice
-        options: [probe, run, diag]
+        options: [probe, run, shortlist, diag]
 
 concurrency:
   group: job-watch
