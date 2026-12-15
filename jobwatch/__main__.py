@@ -61,10 +61,10 @@ def main(argv=None) -> int:
                 continue
             picked.append(j)
         picked.sort(key=lambda j: (-(rr.scores[j.key]["score"] or 0), rr.scores[j.key]["age_h"]))
-        undated = sum(1 for j in rr.matches if j.company in allowed and rr.scores[j.key]["age_h"] is None)
+        undated = sum(1 for j in rr.matches if (not allowed or j.company in allowed) and rr.scores[j.key]["age_h"] is None)
         print(f"companies read: {sum(c.ok for c in rr.companies)}/{len(rr.companies)}   "
-              f"open roles: {len(rr.matches)}   at listed MNCs, posted within {max_age}h: {len(picked)}   "
-              f"MNC roles with no posted date (left out): {undated}")
+              f"open roles: {len(rr.matches)}   posted within {max_age}h: {len(picked)}   "
+              f"roles with no posted date (left out): {undated}")
         top = picked[:top_n]
         if not top:
             print("nothing to send")
