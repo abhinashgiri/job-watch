@@ -70,7 +70,7 @@ def fetch(c: Company) -> list[Job]:
                 seen.add(path)
                 title = j.get("title", "")
                 locs = [j.get("locationsText", "")]
-                desc = ""
+                desc, start = "", ""
                 # open the posting for India roles too: the description says how many years it asks for
                 if title_matches(title) and (not locs[0] or MULTI.match(locs[0]) or INDIA.search(locs[0])):
                     try:
@@ -79,12 +79,13 @@ def fetch(c: Company) -> list[Job]:
                         if d.get("country", {}).get("descriptor"):
                             locs.append(d["country"]["descriptor"])
                         desc = strip_html(d.get("jobDescription"))
+                        start = d.get("startDate") or ""      # the day it was posted
                     except FetchError:
                         pass
                 jobs.append(Job(company=c.name, title=title, url=public + path,
                                 locations=[l for l in locs if l],
                                 job_id=(j.get("bulletFields") or [path])[0],
-                                posted=j.get("postedOn", ""), description=desc,
+                                posted=start or j.get("postedOn", ""), description=desc,
                                 source="workday"))
             offset += PAGE
             if len(posts) < PAGE or offset >= total:

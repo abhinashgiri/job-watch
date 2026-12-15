@@ -12,14 +12,14 @@ from . import notify
 from .adapters import ADAPTERS
 from .discover import Discovery
 from .experience import label as years_label, required_years
+from .posted import age_hours, age_label
 from .filters import Filters
 from .models import Company, Job
 from .registry import load_companies, load_config
 from .score import Scorer
 from .store import SeenStore
 
-MAX_LINES = 10
-MAX_PUSHES = 3          # a big batch goes out as up to 3 pushes of 10
+MAX_JOB_PUSHES = 10     # one push per role, best fit first; the rest go in one summary push
 FILTER_KEYS = ("allow_unlevelled", "allow_staff", "require_role_word")
 
 
@@ -122,6 +122,7 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
     scorer = Scorer(os.path.join(root, scfg.get("resume", "state/resume.txt")), profile_path)
     min_score = scfg.get("min_score", 0)
     max_years = _max_years(cfg, profile_path)
+    max_age = cfg.get("alerts", {}).get("max_age_hours")
     store = SeenStore(os.path.join(state, "seen.json"))
     disc = Discovery(os.path.join(state, "discovered.json"))
 
@@ -157,7 +158,7 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
             rr.too_senior += 1
             continue
         s, skills = scorer.score(j)
-        rr.scores[j.key] = {"score": s, "skills": skills, "years": yrs}
+        rr.scores[j.key] = {"score": s, "skills": skills, "years": yrs, "age_h": age_hours(j.posted)}
         kept.append(j)
     rr.matches = kept
 
@@ -172,17 +173,17 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
                                if k not in known and f"{n}|*" not in known)
     first = set(rr.first_read)
     rr.seeded = [j for j in rr.matches if j.company in first and j not in store]
-    rr.new = [j for j in rr.matches if j not in store and j.company not in first
+    # Roles the board says were posted longer ago than max_age_hours are
+    # recorded quietly: alerts are only for fresh postings.
+    stale = {j.key for j in rr.matches if max_age is not None
+             and rr.scores[j.key]["age_h"] is not None and rr.scores[j.key]["age_h"] > max_age}
+    rr.seeded += [j for j in rr.matches if j.key in stale and j not in store and j.company not in first]
+    rr.new = [j for j in rr.matches if j not in store and j.company not in first and j.key not in stale
               and (rr.scores[j.key]["score"] is None or rr.scores[j.key]["score"] >= min_score)]
     rr.new.sort(key=lambda j: (-(rr.scores[j.key]["score"] or -1), j.company, j.title))
 
     if rr.new and notify_on:
-        for k, (title, body) in enumerate(format_alerts(rr)):
-            sent = notify.send(title, body, click=rr.new[min(k * MAX_LINES, len(rr.new) - 1)].url)
-            if k == 0:
-                rr.notified = sent
-            if not sent:
-                break
+        rr.notified = send_pushes(format_alerts(rr))
 
     # Only mark jobs as seen once an alert actually went out, so a failed or
     # missing push channel never swallows a job.
@@ -200,41 +201,45 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
     return rr
 
 
-def _line(rr: RunResult, j: Job) -> str:
+def job_push(rr: RunResult, j: Job, rank: str = "") -> tuple[str, str, str]:
+    """One role as one push: (title, body, link)."""
     info = rr.scores.get(j.key, {})
-    bits = []
-    if info.get("score") is not None:
-        bits.append(f"{info['score']}% fit")
+    head = f"{info['score']}% fit: " if info.get("score") is not None else ""
+    title = f"{rank}{head}{j.company}, {j.title}"
+    bits = [j.location_text]
     if info.get("skills"):
-        bits.append(", ".join(info["skills"][:4]))
-    if info.get("years") is not None:
-        bits.append(years_label(info["years"]))
-    bits.append(f"pay: {j.pay}" if j.pay else "pay unlisted")
-    return f"• {j.company}: {j.title} ({j.location_text})\n  {' | '.join(bits)}\n  {j.url}"
+        bits.append("Skills: " + ", ".join(info["skills"][:5]))
+    extra = [x for x in (years_label(info.get("years")), age_label(info.get("age_h"))) if x]
+    extra.append(f"pay: {j.pay}" if j.pay else "pay unlisted")
+    bits.append(" | ".join(extra))
+    return title[:250], "\n".join(bits), j.url
+
+
+def format_alerts(rr: RunResult) -> list[tuple[str, str, str]]:
+    """One push per new role (best fit first), plus one summary if there are more."""
+    pushes = [job_push(rr, j) for j in rr.new[:MAX_JOB_PUSHES]]
+    rest = rr.new[MAX_JOB_PUSHES:]
+    if rest:
+        names = "\n".join(f"• {j.company}: {j.title}" for j in rest[:15])
+        more = f"\n…and {len(rest) - 15} more" if len(rest) > 15 else ""
+        pushes.append((f"{len(rest)} more new roles with lower fit", names + more, rest[0].url))
+    return pushes
 
 
 def format_alert(rr: RunResult) -> tuple[str, str]:
-    """First push: title and the top MAX_LINES roles."""
-    return format_alerts(rr)[0]
+    """Text of all pushes, for printing."""
+    return "Job watch", "\n\n".join(f"{t}\n{b}\n{u}" for t, b, u in format_alerts(rr))
 
 
-def format_alerts(rr: RunResult) -> list[tuple[str, str]]:
-    """One push per MAX_LINES roles, best fit first, at most MAX_PUSHES pushes."""
-    n = len(rr.new)
-    if rr.bootstrap:
-        title = f"Job watch is live: {n} open roles match today"
-    else:
-        title = f"{n} new {'role' if n == 1 else 'roles'} for you"
-    lines = [_line(rr, j) for j in rr.new]
-    chunks = [lines[i:i + MAX_LINES] for i in range(0, len(lines), MAX_LINES)][:MAX_PUSHES]
-    out = []
-    for k, chunk in enumerate(chunks):
-        t = title if k == 0 else f"{title} ({k + 1}/{len(chunks)})"
-        body = "\n".join(chunk)
-        if k == len(chunks) - 1 and n > MAX_LINES * MAX_PUSHES:
-            body += f"\n…and {n - MAX_LINES * MAX_PUSHES} more with lower fit"
-        out.append((t, body))
-    return out
+def send_pushes(pushes: list[tuple[str, str, str]]) -> list[str]:
+    """Send in reverse so the best role ends up on top of the phone's list.
+    Returns the channels the first-ranked push went out on ([] if it failed)."""
+    sent = []
+    for title, body, url in reversed(pushes):
+        sent = notify.send(title, body, click=url)
+        if not sent:
+            return []
+    return sent
 
 
 def write_report(path: str, rr: RunResult) -> None:

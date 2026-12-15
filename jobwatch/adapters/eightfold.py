@@ -28,7 +28,8 @@ def fetch(c: Company) -> list[Job]:
                 jobs.append(Job(
                     company=c.name, title=j.get("name", ""),
                     url=j.get("canonicalPositionUrl") or f"https://{p['host']}/careers/job/{jid}",
-                    locations=[l for l in locs if l], job_id=jid, source="eightfold"))
+                    locations=[l for l in locs if l], job_id=jid,
+                    posted=str(j.get("t_create") or ""), source="eightfold"))
             if len(pos) < PAGE:
                 break
     return jobs

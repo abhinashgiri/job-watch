@@ -54,7 +54,7 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual([j.url for j in rr.new], ["https://a/1"])
             self.assertTrue(rr.bootstrap)
             title, body = send.call_args[0][:2]
-            self.assertIn("Job watch is live", title)
+            self.assertIn("Acme, Senior Backend Engineer", title)
             self.assertIn("pay unlisted", body)
             report = json.load(open(os.path.join(self.root, "state", "last_run.json")))
             self.assertEqual(report["readable"], ["Acme"])
@@ -120,9 +120,26 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual([j.url for j in rr.new], ["https://a/1", "https://a/3"])
         top = rr.scores[rr.new[0].key]
         self.assertEqual((top["score"], top["skills"], top["years"]), (89, ["go", "kubernetes", "redis"], 4.0))
-        body = send.call_args_list[0][0][1]
-        self.assertIn("89% fit", body)
+        # one push per role, sent in reverse so the best fit lands on top
+        self.assertEqual(send.call_count, 2)
+        title, body = send.call_args_list[-1][0][:2]
+        self.assertIn("89% fit", title)
         self.assertIn("asks 4+ yrs", body)
+        self.assertIn("Skills: go, kubernetes, redis", body)
+
+    def test_stale_postings_are_recorded_quietly(self):
+        def jobs(c):
+            return [Job(c.name, "Senior Backend Engineer", "https://a/1", ["Bengaluru"], "1",
+                        posted="2020-01-01"),
+                    Job(c.name, "SDE 2, Backend", "https://a/3", ["Pune"], "3", posted="Posted Today")]
+        runner.ADAPTERS["fake"] = jobs
+        with mock.patch.object(runner.notify, "send", return_value=["ntfy"]) as send:
+            rr = runner.run(self.root)
+        self.assertEqual([j.url for j in rr.new], ["https://a/3"])
+        self.assertIn("https://a/1", [j.url for j in rr.seeded])
+        self.assertEqual(send.call_count, 1)
+        with mock.patch.object(runner.notify, "send", return_value=["ntfy"]) as send:
+            self.assertEqual(runner.run(self.root).new, [])
 
 
 if __name__ == "__main__":

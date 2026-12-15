@@ -19,6 +19,7 @@ def fetch(c: Company) -> list[Job]:
         jobs.append(Job(
             company=c.name, title=j.get("text", ""), url=j.get("hostedUrl", ""),
             locations=[l for l in locs if l], job_id=j.get("id", ""),
+            posted=str(j.get("createdAt") or ""),
             description=j.get("descriptionPlain", "") + " " + " ".join(
                 l.get("content", "") for l in j.get("lists", []) or []),
             pay=pay, source="lever"))

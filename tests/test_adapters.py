@@ -95,7 +95,7 @@ class AdapterTests(unittest.TestCase):
                "location": {"name": "Bengaluru, India"}, "offices": [], "first_published_at": "2026-12-01T00:00:00Z"}]
         with mock.patch.object(gem, "get_json", return_value=gp):
             j = gem.fetch(Company("Hasura", "gem", params={"slug": "x"}))[0]
-        self.assertEqual((j.locations, j.posted), (["Bengaluru, India"], "2026-12-01"))
+        self.assertEqual((j.locations, j.posted), (["Bengaluru, India"], "2026-12-01T00:00:00Z"))
         ap = [{"id": 5, "title": "Senior Backend Engineer", "locations": ["Bengaluru - India"]}]
         with mock.patch.object(atlassian, "get_json", return_value=ap):
             self.assertEqual(atlassian.fetch(Company("Atlassian", "atlassian"))[0].job_id, "5")

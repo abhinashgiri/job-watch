@@ -28,6 +28,6 @@ def fetch(c: Company) -> list[Job]:
         jobs.append(Job(
             company=c.name, title=j.get("title", ""), url=j.get("absolute_url", ""),
             locations=_loc(j), job_id=str(j.get("id", "")),
-            posted=(j.get("first_published_at") or j.get("created_at") or "")[:10],
+            posted=j.get("first_published_at") or j.get("created_at") or "",
             description=j.get("content_plain") or strip_html(j.get("content")), source="gem"))
     return jobs

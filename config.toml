@@ -28,3 +28,34 @@ profile = "state/profile.toml"
 resume = "state/resume.txt"
 # Only alert on jobs at or above this score once scoring is on (0 = alert on all).
 min_score = 0
+
+[alerts]
+# Hourly alerts skip roles whose board says they were posted longer ago than
+# this. Roles with no posted date are still sent, since they just appeared.
+max_age_hours = 36
+
+[shortlist]
+# `python -m jobwatch shortlist` sends the best-fit roles from these companies,
+# one push per role, posted within max_age_hours (roles with no date are left out).
+top = 10
+min_score = 0
+max_age_hours = 36
+companies = [
+  "Google", "Microsoft", "Amazon", "Apple", "Meta", "Netflix", "Uber", "Airbnb", "LinkedIn",
+  "Atlassian", "Stripe", "Salesforce", "Adobe", "Oracle", "IBM", "Intuit", "ServiceNow",
+  "Workday", "Snowflake", "Databricks", "Datadog", "Cloudflare", "MongoDB", "Confluent",
+  "HashiCorp", "Twilio", "Shopify", "Spotify", "Pinterest", "Dropbox", "Zoom", "DocuSign",
+  "Autodesk", "VMware", "Cisco", "Juniper Networks", "Nvidia", "Qualcomm", "Intel", "AMD",
+  "Micron", "Texas Instruments", "Broadcom", "Arista Networks", "Palo Alto Networks",
+  "CrowdStrike", "Zscaler", "Okta", "Splunk", "Elastic", "Zendesk", "HubSpot", "Nutanix",
+  "Pure Storage", "NetApp", "Akamai", "Fortinet", "Check Point", "Rubrik", "Commvault",
+  "GitLab", "Dynatrace", "New Relic", "Booking.com", "Agoda", "Thoughtworks", "Coinbase",
+  "Adyen", "Block",
+  "Goldman Sachs", "Morgan Stanley", "JPMorgan Chase", "Citi", "Bank of America",
+  "Deutsche Bank", "Barclays", "UBS", "Wells Fargo", "American Express", "Visa",
+  "Mastercard", "PayPal", "Fidelity", "Nasdaq", "Bloomberg",
+  "Walmart Global Tech", "Target", "Expedia Group", "Philips", "Siemens", "Bosch", "SAP",
+  "Capital One", "Synopsys", "Cadence", "Dell", "HP", "Nokia", "Ericsson", "Home Depot",
+  "Lowe's", "Costco", "Mercedes-Benz R&D", "Thomson Reuters", "McAfee", "Samsung R&D", "Arm",
+  "Marvell", "Ansys", "PTC", "Lenovo", "Sony", "Hitachi", "Amdocs", "Ford", "Honeywell",
+]

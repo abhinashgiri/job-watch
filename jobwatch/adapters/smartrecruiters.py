@@ -21,7 +21,7 @@ def fetch(c: Company) -> list[Job]:
                 company=c.name, title=j.get("name", ""),
                 url=f"https://jobs.smartrecruiters.com/{slug}/{j.get('id')}",
                 locations=[l for l in locs if l], job_id=str(j.get("id", "")),
-                posted=(j.get("releasedDate") or "")[:10], source="smartrecruiters"))
+                posted=j.get("releasedDate") or "", source="smartrecruiters"))
         offset += PAGE
         if not content or offset >= data.get("totalFound", 0) or offset >= 1000:
             break

@@ -20,6 +20,6 @@ def fetch(c: Company) -> list[Job]:
         jobs.append(Job(
             company=c.name, title=j.get("title", ""), url=j.get("absolute_url", ""),
             locations=[l for l in dict.fromkeys(locs) if l], job_id=str(j.get("id", "")),
-            posted=(j.get("updated_at") or "")[:10],
+            posted=j.get("first_published") or "",   # updated_at is not the post date
             description=strip_html(j.get("content")), source="greenhouse"))
     return jobs

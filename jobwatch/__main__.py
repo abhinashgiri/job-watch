@@ -13,7 +13,8 @@ import os
 import sys
 
 from . import notify
-from .runner import _line, format_alert, run
+from .registry import load_config
+from .runner import format_alert, job_push, run, send_pushes
 
 ROOT = os.environ.get("JOBWATCH_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -28,8 +29,8 @@ def main(argv=None) -> int:
     p.add_argument("--only", nargs="*")
     sub.add_parser("test-notify")
     sl = sub.add_parser("shortlist")
-    sl.add_argument("--top", type=int, default=20)
-    sl.add_argument("--min-score", type=int, default=50)
+    sl.add_argument("--top", type=int, default=0)
+    sl.add_argument("--min-score", type=int, default=None)
     a = ap.parse_args(argv)
 
     if a.cmd == "test-notify":
@@ -40,19 +41,36 @@ def main(argv=None) -> int:
         return 0
 
     if a.cmd == "shortlist":
+        cfg = load_config(os.path.join(ROOT, "config.toml")).get("shortlist", {})
+        top_n = a.top or cfg.get("top", 10)
+        min_score = a.min_score if a.min_score is not None else cfg.get("min_score", 0)
+        max_age = cfg.get("max_age_hours", 36)
+        allowed = set(cfg.get("companies", []))
         rr = run(ROOT, notify_on=False, save_seen=False, save_meta=False)
-        scored = [j for j in rr.matches if (rr.scores[j.key]["score"] or 0) >= a.min_score]
-        scored.sort(key=lambda j: (-rr.scores[j.key]["score"], j.company, j.title))
-        print(f"companies read: {sum(c.ok for c in rr.companies)}/{len(rr.companies)}   "
-              f"open roles: {len(rr.matches)}   at {a.min_score}%+ fit: {len(scored)}")
         if not any(v["score"] is not None for v in rr.scores.values()):
             print("no profile or resume found, so nothing can be scored; add the PROFILE_TOML secret")
             return 1
-        top = scored[:a.top]
-        for k in range(0, len(top), 10):
-            chunk = top[k:k + 10]
-            title = f"Best-fit roles to apply to ({k + 1}-{k + len(chunk)} of {len(scored)})"
-            print("sent via", notify.send(title, "\n".join(_line(rr, j) for j in chunk), click=chunk[0].url))
+        picked = []
+        for j in rr.matches:
+            info = rr.scores[j.key]
+            if allowed and j.company not in allowed:
+                continue
+            if info["age_h"] is None or info["age_h"] > max_age:
+                continue
+            if (info["score"] or 0) < min_score:
+                continue
+            picked.append(j)
+        picked.sort(key=lambda j: (-(rr.scores[j.key]["score"] or 0), rr.scores[j.key]["age_h"]))
+        undated = sum(1 for j in rr.matches if j.company in allowed and rr.scores[j.key]["age_h"] is None)
+        print(f"companies read: {sum(c.ok for c in rr.companies)}/{len(rr.companies)}   "
+              f"open roles: {len(rr.matches)}   at listed MNCs, posted within {max_age}h: {len(picked)}   "
+              f"MNC roles with no posted date (left out): {undated}")
+        top = picked[:top_n]
+        if not top:
+            print("nothing to send")
+            return 0
+        pushes = [job_push(rr, j, rank=f"#{i + 1} ") for i, j in enumerate(top)]
+        print("pushes sent:", len(pushes), "via", send_pushes(pushes))
         return 0
 
     if a.cmd == "run" and not a.dry_run and not notify.configured():
