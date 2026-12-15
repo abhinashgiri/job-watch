@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "probe = which companies can be read; run = alert on new jobs; shortlist = push the best-fit open roles"
+        description: "probe = which companies can be read; run = alert on new jobs; shortlist = push the best-fit open roles; test-notify = send one test alert"
         default: probe
         type: choice
-        options: [probe, run, shortlist, diag]
+        options: [probe, run, shortlist, diag, test-notify]
 
 permissions:
   contents: read

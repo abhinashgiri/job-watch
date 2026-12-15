@@ -36,11 +36,11 @@ def _ntfy(title: str, body: str, click: str | None) -> str | None:
     return "ntfy"
 
 
-def _telegram(title: str, body: str) -> str | None:
+def _telegram(title: str, body: str, click: str | None = None) -> str | None:
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not (tok and chat):
         return None
-    data = urllib.parse.urlencode({"chat_id": chat, "text": f"{title}\n\n{body}",
+    data = urllib.parse.urlencode({"chat_id": chat, "text": f"{title}\n{body}" + (f"\n{click}" if click else ""),
                                    "disable_web_page_preview": "true"}).encode()
     import urllib.request
     from .http import _ctx
@@ -52,7 +52,7 @@ def _telegram(title: str, body: str) -> str | None:
 
 def send(title: str, body: str, click: str | None = None) -> list[str]:
     sent, errors = [], []
-    for fn in (lambda: _ntfy(title, body, click), lambda: _telegram(title, body)):
+    for fn in (lambda: _ntfy(title, body, click), lambda: _telegram(title, body, click)):
         try:
             ch = fn()
             if ch:
