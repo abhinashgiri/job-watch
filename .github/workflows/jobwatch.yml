@@ -11,10 +11,6 @@ on:
         type: choice
         options: [probe, run, shortlist, diag]
 
-concurrency:
-  group: job-watch
-  cancel-in-progress: false
-
 permissions:
   contents: read
 
@@ -22,6 +18,9 @@ jobs:
   watch:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    concurrency:
+      group: job-watch
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,3 +60,27 @@ jobs:
         with:
           path: state
           key: jobwatch-state-${{ github.run_id }}
+
+  # GitHub's cron schedule above doesn't fire reliably for this repo, so a
+  # manual "run" keeps itself going: after each check this job waits for the
+  # next :13 UTC (:43 IST) and starts the next run. Start the chain once with
+  # Actions > job-watch > Run workflow > mode "run". Cron runs don't chain, so
+  # there is only ever one chain.
+  next:
+    needs: watch
+    if: always() && github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      actions: write
+    steps:
+      - name: Wait for the next slot, then start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          m=$(date -u +%-M); s=$(date -u +%-S)
+          wait=$(( ((13 - m + 60) % 60) * 60 - s ))
+          if [ "$wait" -lt 120 ]; then wait=$((wait + 3600)); fi
+          echo "next run in $((wait / 60)) minutes"
+          sleep "$wait"
+          gh workflow run jobwatch.yml --repo "${{ github.repository }}" --ref main -f mode=run

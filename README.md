@@ -106,3 +106,11 @@ fallback (every skill found counts as strong). `min_score` in `config.toml`
 drops alerts below a fit score; it is 0 (alert on all) by default.
 
 Nothing here applies to jobs.
+
+## Hourly runs
+
+GitHub's cron schedule did not fire for this repo, so hourly runs keep
+themselves going: a run started by hand with mode `run` checks the boards,
+then waits for the next :43 past the hour IST and starts the next run. If the
+chain ever stops (for example after a GitHub outage), start it again from
+Actions > job-watch > Run workflow > mode `run`.
