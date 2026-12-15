@@ -90,6 +90,21 @@ C = {
     "apple search": ("POST", "https://jobs.apple.com/api/role/search",
                      {"query": "software", "filters": {"postingpostLocation": ["postLocation-INDC"]}, "page": 1, "locale": "en-in"}),
     "gem promptql": ("GET", "https://api.gem.com/job_board/v0/promptql/job_posts/", None),
+    "gheu phonepe": ("GET", "https://boards-api.eu.greenhouse.io/v1/boards/phonepe/jobs", None),
+    "gheu postman": ("GET", "https://boards-api.eu.greenhouse.io/v1/boards/postman/jobs", None),
+    "gheu myntra": ("GET", "https://boards-api.eu.greenhouse.io/v1/boards/myntra/jobs", None),
+    "gheu grammarly": ("GET", "https://boards-api.eu.greenhouse.io/v1/boards/grammarly/jobs", None),
+    "gheu cohesity": ("GET", "https://boards-api.eu.greenhouse.io/v1/boards/cohesity/jobs", None),
+    "gheu unity3d": ("GET", "https://boards-api.eu.greenhouse.io/v1/boards/unity3d/jobs", None),
+    "ghpage phonepe": ("GET", "https://job-boards.greenhouse.io/phonepe", None),
+    "ghpage postman": ("GET", "https://job-boards.greenhouse.io/postman", None),
+    "wd qualcomm12-empty": ("POST", "https://qualcomm.wd12.myworkdayjobs.com/wday/cxs/qualcomm/External/jobs",
+                            {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""}),
+    "wd mcafee-empty": ("POST", "https://mcafee.wd1.myworkdayjobs.com/wday/cxs/mcafee/External/jobs",
+                        {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""}),
+    "wd autodesk-india": ("POST", "https://autodesk.wd1.myworkdayjobs.com/wday/cxs/autodesk/Ext/jobs",
+                          {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": "India"}),
+    "gem promptql-1": ("GET", "https://api.gem.com/job_board/v0/promptql/job_posts/", None),
 }
 
 
@@ -121,6 +136,7 @@ def hit(item):
         elif isinstance(j, list):
             summary = f" list={len(j)}"
             if j and isinstance(j[0], dict):
+                summary += " keys0=" + ",".join(list(j[0])[:14])
                 summary += " first=" + str(j[0].get("text") or j[0].get("title") or "")[:60]
     except ValueError:
         summary = " html:" + " ".join(txt[:200].split())[:120]
@@ -128,8 +144,12 @@ def hit(item):
 
 
 if __name__ == "__main__":
+    import time
     only = set(sys.argv[1:])
     items = [i for i in C.items() if not only or i[0] in only]
-    with ThreadPoolExecutor(12) as p:
-        for line in p.map(hit, items):
-            print(line, flush=True)
+    # one request at a time: Workday rate-limits bursts from one address
+    for item in items:
+        print(hit(item), flush=True)
+        if item[0] == "gem promptql-1":
+            pass
+        time.sleep(1.5)
