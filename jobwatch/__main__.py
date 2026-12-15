@@ -48,6 +48,8 @@ def main(argv=None) -> int:
     ok = [c for c in rr.companies if c.ok]
     bad = [c for c in rr.companies if not c.ok]
     print(f"companies read: {len(ok)}/{len(rr.companies)}   matches: {len(rr.matches)}   new: {len(rr.new)}")
+    if rr.too_senior:
+        print(f"skipped for asking more years than your limit: {rr.too_senior}")
     if rr.first_read:
         print(f"read for the first time (openings recorded quietly, {len(rr.seeded)} jobs): "
               + ", ".join(rr.first_read))

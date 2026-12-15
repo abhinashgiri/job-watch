@@ -34,11 +34,13 @@ jobs:
           path: state
           key: jobwatch-state-${{ github.run_id }}
           restore-keys: jobwatch-state-
-      - name: Resume for scoring (optional secret)
+      - name: Profile for scoring (optional secrets)
         env:
+          PROFILE_TOML: ${{ secrets.PROFILE_TOML }}
           RESUME_TEXT: ${{ secrets.RESUME_TEXT }}
         run: |
           mkdir -p state
+          if [ -n "$PROFILE_TOML" ]; then printf '%s' "$PROFILE_TOML" > state/profile.toml; fi
           if [ -n "$RESUME_TEXT" ]; then printf '%s' "$RESUME_TEXT" > state/resume.txt; fi
       - name: Watch
         env:
@@ -50,9 +52,9 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.mode }}" = "diag" ]; then python tools/diag.py; exit 0; fi
           python -m jobwatch ${{ github.event.inputs.mode || 'run' }}
-      - name: Drop resume before saving state
+      - name: Drop profile and resume before saving state
         if: always()
-        run: rm -f state/resume.txt
+        run: rm -f state/resume.txt state/profile.toml
       - name: Save state
         if: always()
         uses: actions/cache/save@v4

@@ -99,7 +99,30 @@ class RunnerTests(unittest.TestCase):
         j = Job("A", "Senior Backend Engineer", "u", ["Pune"], description="We use Go, Kafka and Java")
         score, skills = s.score(j)
         self.assertEqual(skills, ["go", "kafka"])
-        self.assertEqual(score, 67)
+        self.assertEqual(score, 44)   # resume skills count as "strong" (2 of 3)
+
+    def test_profile_scoring_and_experience_cutoff(self):
+        os.makedirs(os.path.join(self.root, "state"), exist_ok=True)
+        with open(os.path.join(self.root, "state", "profile.toml"), "w") as f:
+            f.write('[experience]\nmax_required = 5\n[skills]\ncore = ["golang", "kubernetes"]\n'
+                    'strong = ["redis"]\nfamiliar = ["django"]\n')
+
+        def jobs(c):
+            return [Job(c.name, "Senior Backend Engineer", "https://a/1", ["Bengaluru"], "1",
+                        description="• 4+ years of experience • Go, Kubernetes and Redis"),
+                    Job(c.name, "Senior Platform Engineer", "https://a/2", ["Pune"], "2",
+                        description="• 8+ years of software engineering experience • Go"),
+                    Job(c.name, "SDE 2, Backend", "https://a/3", ["Pune"], "3", description="Java, Spring")]
+        runner.ADAPTERS["fake"] = jobs
+        with mock.patch.object(runner.notify, "send", return_value=["ntfy"]) as send:
+            rr = runner.run(self.root)
+        self.assertEqual(rr.too_senior, 1)
+        self.assertEqual([j.url for j in rr.new], ["https://a/1", "https://a/3"])
+        top = rr.scores[rr.new[0].key]
+        self.assertEqual((top["score"], top["skills"], top["years"]), (89, ["go", "kubernetes", "redis"], 4.0))
+        body = send.call_args_list[0][0][1]
+        self.assertIn("89% fit", body)
+        self.assertIn("asks 4+ yrs", body)
 
 
 if __name__ == "__main__":

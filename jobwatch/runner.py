@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from . import notify
 from .adapters import ADAPTERS
 from .discover import Discovery
+from .experience import label as years_label, required_years
 from .filters import Filters
 from .models import Company, Job
 from .registry import load_companies, load_config
@@ -18,6 +19,7 @@ from .score import Scorer
 from .store import SeenStore
 
 MAX_LINES = 10
+MAX_PUSHES = 3          # a big batch goes out as up to 3 pushes of 10
 FILTER_KEYS = ("allow_unlevelled", "allow_staff", "require_role_word")
 
 
@@ -46,6 +48,7 @@ class RunResult:
     notified: list[str] = field(default_factory=list)
     bootstrap: bool = False
     seeded: list[Job] = field(default_factory=list)
+    too_senior: int = 0
     first_read: list[str] = field(default_factory=list)
 
 
@@ -78,6 +81,19 @@ def _fetch_one(c: Company, disc: Discovery) -> tuple[CompanyResult, list[Job]]:
         res.seconds = round(time.time() - t0, 1)
 
 
+def _max_years(cfg: dict, profile_path: str) -> float | None:
+    """Most years a posting may ask for: the profile wins over config.toml."""
+    val = cfg.get("experience", {}).get("max_required_years")
+    if os.path.exists(profile_path):
+        try:
+            import tomllib
+            with open(profile_path, "rb") as f:
+                val = tomllib.load(f).get("experience", {}).get("max_required", val)
+        except Exception:
+            pass
+    return float(val) if val is not None else None
+
+
 def _load_readable(path: str, store: SeenStore) -> set[str]:
     if os.path.exists(path):
         with open(path) as f:
@@ -101,8 +117,11 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
         companies = [c for c in companies if c.name.lower() in wanted]
     state = os.path.join(root, cfg.get("state_dir", "state"))
     filt = Filters(cfg.get("filters", {}))
-    scorer = Scorer(os.path.join(root, cfg.get("score", {}).get("resume", "state/resume.txt")))
-    min_score = cfg.get("score", {}).get("min_score", 0)
+    scfg = cfg.get("score", {})
+    profile_path = os.path.join(root, scfg.get("profile", "state/profile.toml"))
+    scorer = Scorer(os.path.join(root, scfg.get("resume", "state/resume.txt")), profile_path)
+    min_score = scfg.get("min_score", 0)
+    max_years = _max_years(cfg, profile_path)
     store = SeenStore(os.path.join(state, "seen.json"))
     disc = Discovery(os.path.join(state, "discovered.json"))
 
@@ -130,9 +149,17 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
         uniq.setdefault(j.key, j)
     rr.matches = list(uniq.values())
 
+    # Skip postings that ask for more experience than you have room for.
+    kept = []
     for j in rr.matches:
+        yrs = required_years(j.description)
+        if max_years is not None and yrs is not None and yrs > max_years:
+            rr.too_senior += 1
+            continue
         s, skills = scorer.score(j)
-        rr.scores[j.key] = {"score": s, "skills": skills}
+        rr.scores[j.key] = {"score": s, "skills": skills, "years": yrs}
+        kept.append(j)
+    rr.matches = kept
 
     rr.bootstrap = store.empty
     # A company read for the first time (newly fixed, or its board moved) has
@@ -150,8 +177,12 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
     rr.new.sort(key=lambda j: (-(rr.scores[j.key]["score"] or -1), j.company, j.title))
 
     if rr.new and notify_on:
-        title, body = format_alert(rr)
-        rr.notified = notify.send(title, body, click=rr.new[0].url)
+        for k, (title, body) in enumerate(format_alerts(rr)):
+            sent = notify.send(title, body, click=rr.new[min(k * MAX_LINES, len(rr.new) - 1)].url)
+            if k == 0:
+                rr.notified = sent
+            if not sent:
+                break
 
     # Only mark jobs as seen once an alert actually went out, so a failed or
     # missing push channel never swallows a job.
@@ -169,21 +200,41 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
     return rr
 
 
+def _line(rr: RunResult, j: Job) -> str:
+    info = rr.scores.get(j.key, {})
+    bits = []
+    if info.get("score") is not None:
+        bits.append(f"{info['score']}% fit")
+    if info.get("skills"):
+        bits.append(", ".join(info["skills"][:4]))
+    if info.get("years") is not None:
+        bits.append(years_label(info["years"]))
+    bits.append(f"pay: {j.pay}" if j.pay else "pay unlisted")
+    return f"• {j.company}: {j.title} ({j.location_text})\n  {' | '.join(bits)}\n  {j.url}"
+
+
 def format_alert(rr: RunResult) -> tuple[str, str]:
+    """First push: title and the top MAX_LINES roles."""
+    return format_alerts(rr)[0]
+
+
+def format_alerts(rr: RunResult) -> list[tuple[str, str]]:
+    """One push per MAX_LINES roles, best fit first, at most MAX_PUSHES pushes."""
     n = len(rr.new)
     if rr.bootstrap:
         title = f"Job watch is live: {n} open roles match today"
     else:
         title = f"{n} new {'role' if n == 1 else 'roles'} for you"
-    lines = []
-    for j in rr.new[:MAX_LINES]:
-        sc = rr.scores.get(j.key, {}).get("score")
-        tag = f" [{sc}% match]" if sc is not None else ""
-        pay = f" | pay: {j.pay}" if j.pay else " | pay unlisted"
-        lines.append(f"• {j.company}: {j.title} ({j.location_text}){tag}{pay}\n  {j.url}")
-    if n > MAX_LINES:
-        lines.append(f"…and {n - MAX_LINES} more in state/last_run.json")
-    return title, "\n".join(lines)
+    lines = [_line(rr, j) for j in rr.new]
+    chunks = [lines[i:i + MAX_LINES] for i in range(0, len(lines), MAX_LINES)][:MAX_PUSHES]
+    out = []
+    for k, chunk in enumerate(chunks):
+        t = title if k == 0 else f"{title} ({k + 1}/{len(chunks)})"
+        body = "\n".join(chunk)
+        if k == len(chunks) - 1 and n > MAX_LINES * MAX_PUSHES:
+            body += f"\n…and {n - MAX_LINES * MAX_PUSHES} more with lower fit"
+        out.append((t, body))
+    return out
 
 
 def write_report(path: str, rr: RunResult) -> None:
@@ -192,6 +243,7 @@ def write_report(path: str, rr: RunResult) -> None:
         "bootstrap": rr.bootstrap,
         "first_read": rr.first_read,
         "seeded": len(rr.seeded),
+        "too_senior": rr.too_senior,
         "notified": rr.notified,
         "readable": sorted([c.name for c in rr.companies if c.ok]),
         "unreadable": sorted([{"company": c.name, "why": c.error, "careers": c.careers}

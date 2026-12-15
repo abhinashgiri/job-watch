@@ -49,7 +49,7 @@ def parse_url(url: str) -> dict:
 
 
 def fetch(c: Company) -> list[Job]:
-    from ..filters import title_matches  # local import: avoid cycle
+    from ..filters import INDIA, title_matches  # local import: avoid cycle
     p = dict(c.params)
     if p.get("url"):
         p = {**parse_url(p["url"]), **p}
@@ -71,7 +71,8 @@ def fetch(c: Company) -> list[Job]:
                 title = j.get("title", "")
                 locs = [j.get("locationsText", "")]
                 desc = ""
-                if title_matches(title) and (MULTI.match(locs[0] or "") or not locs[0]):
+                # open the posting for India roles too: the description says how many years it asks for
+                if title_matches(title) and (not locs[0] or MULTI.match(locs[0]) or INDIA.search(locs[0])):
                     try:
                         d = get_json(base + path).get("jobPostingInfo", {})
                         locs = [d.get("location", "")] + list(d.get("additionalLocations") or [])

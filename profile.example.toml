@@ -1,0 +1,13 @@
+# Copy this, fill in your own skills, and paste the whole file into a GitHub
+# Actions secret named PROFILE_TOML. It never goes in the repo.
+
+[experience]
+years = 3.5            # your total experience; only used in the alert text
+max_required = 5       # skip postings that ask for more years than this
+
+[skills]
+# core = what you'd lead with in an interview; strong = used in production;
+# familiar = have used. Names are matched to the scorer's list in jobwatch/score.py.
+core = ["go", "kubernetes", "kubernetes operators"]
+strong = ["python", "aws", "terraform"]
+familiar = ["django"]

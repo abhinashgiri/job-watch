@@ -16,8 +16,15 @@ require_role_word = false
 extra_exclude = []
 extra_include = []
 
+[experience]
+# Skip postings that ask for more years than this. Your profile secret
+# (PROFILE_TOML, see profile.example.toml) can set its own value.
+max_required_years = 5
+
 [score]
-# Put a plain-text copy of your resume here to switch on match scores.
+# Your skills profile, written from the PROFILE_TOML secret at run time.
+profile = "state/profile.toml"
+# Fallback if there's no profile: a plain-text resume from the RESUME_TEXT secret.
 resume = "state/resume.txt"
 # Only alert on jobs at or above this score once scoring is on (0 = alert on all).
 min_score = 0

@@ -86,11 +86,23 @@ careers link to check by hand.
 - `require_role_word` only titles naming backend/platform/infra/SRE/DevOps work. Default off.
 - `extra_include` / `extra_exclude` your own regexes.
 
-## Resume scoring
+## Experience limit and fit score
 
-Put a plain-text resume at `state/resume.txt` (git-ignored), or the
-`RESUME_TEXT` secret on GitHub. Each match then gets a score: the share of
-skills the job mentions that your resume also mentions, with the skills listed.
-`min_score` in `config.toml` filters alerts below a threshold.
-This is the hook for a later LLM scorer and an approval-gated apply step;
-nothing here applies to jobs.
+**Experience.** Each posting's text is read for how many years it asks for
+("5+ years of experience", "3-5 yrs", "Minimum of six years"). Postings asking
+for more than `max_required_years` in `config.toml` (default 5) are skipped.
+Lines marked preferred / nice to have don't count. Postings that don't say are
+kept. Pay is never a filter; alerts say "pay unlisted" when it isn't posted.
+
+**Fit score.** Copy `profile.example.toml`, list your skills as core, strong or
+familiar, and paste the whole file into a GitHub Actions secret named
+`PROFILE_TOML`. It is written to `state/profile.toml` only while the run is
+going and deleted before the state is saved, so it never reaches the repo,
+the cache or the logs. Each alert line then shows a fit score, the matching
+skills and the years asked, and alerts are sorted best fit first.
+
+Without a profile, a plain-text resume in the `RESUME_TEXT` secret works as a
+fallback (every skill found counts as strong). `min_score` in `config.toml`
+drops alerts below a fit score; it is 0 (alert on all) by default.
+
+Nothing here applies to jobs.
