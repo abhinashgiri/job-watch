@@ -9,7 +9,7 @@ on:
         description: "probe = report which companies can be read (no alert); run = alert on new jobs"
         default: probe
         type: choice
-        options: [probe, run]
+        options: [probe, run, diag]
 
 concurrency:
   group: job-watch
@@ -47,7 +47,9 @@ jobs:
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python -m jobwatch ${{ github.event.inputs.mode || 'run' }}
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "diag" ]; then python tools/diag.py; exit 0; fi
+          python -m jobwatch ${{ github.event.inputs.mode || 'run' }}
       - name: Drop resume before saving state
         if: always()
         run: rm -f state/resume.txt
