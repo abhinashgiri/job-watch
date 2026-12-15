@@ -1,7 +1,7 @@
 # Companies the job watch reads. One [[company]] block each.
 #
 # ats = greenhouse | lever | ashby | smartrecruiters | workable | recruitee | workday
-#       | eightfold | oracle | amazon | uber | atlassian
+#       | eightfold | oracle | amazon | atlassian | gem
 #       | auto        (find the board by trying the slugs below, cached in state/discovered.json)
 #       | unsupported (no public feed; listed in the report with a careers link to check by hand)
 #
@@ -21,9 +21,9 @@ careers = "https://www.google.com/about/careers/applications/jobs/results?locati
 [[company]]
 name = "Microsoft"
 group = "US big tech, cloud, and product"
-ats = "eightfold"
-host = "apply.careers.microsoft.com"
-domain = "microsoft.com"
+ats = "unsupported"
+note = "career site turns away automated requests"
+careers = "https://jobs.careers.microsoft.com/global/en/search?lc=India"
 
 [[company]]
 name = "Amazon"
@@ -56,7 +56,9 @@ domain = "netflix.com"
 [[company]]
 name = "Uber"
 group = "US big tech, cloud, and product"
-ats = "uber"
+ats = "oracle"
+host = "iaziqy.fa.ocs.oraclecloud.com"
+site = "UberCareers"
 
 [[company]]
 name = "Airbnb"
@@ -159,8 +161,9 @@ slug = "mongodb"
 [[company]]
 name = "Confluent"
 group = "US big tech, cloud, and product"
-ats = "auto"
-slugs = ["confluent"]
+ats = "unsupported"
+note = "public board lists no jobs"
+careers = "https://careers.confluent.io/"
 
 [[company]]
 name = "HashiCorp"
@@ -183,8 +186,9 @@ slugs = ["shopify"]
 [[company]]
 name = "Spotify"
 group = "US big tech, cloud, and product"
-ats = "auto"
-slugs = ["spotify"]
+ats = "unsupported"
+note = "public board lists no jobs"
+careers = "https://www.lifeatspotify.com/jobs"
 
 [[company]]
 name = "Pinterest"
@@ -245,9 +249,9 @@ url = "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite"
 [[company]]
 name = "Qualcomm"
 group = "US big tech, cloud, and product"
-ats = "eightfold"
-host = "careers.qualcomm.com"
-domain = "qualcomm.com"
+ats = "unsupported"
+note = "career site turns away automated requests"
+careers = "https://careers.qualcomm.com/careers?location=India"
 
 [[company]]
 name = "Intel"
@@ -264,9 +268,8 @@ url = "https://amd.wd1.myworkdayjobs.com/en-US/External"
 [[company]]
 name = "Micron"
 group = "US big tech, cloud, and product"
-ats = "eightfold"
-host = "micron.eightfold.ai"
-domain = "micron.com"
+ats = "workday"
+url = "https://micron.wd1.myworkdayjobs.com/en-US/External"
 
 [[company]]
 name = "Texas Instruments"
@@ -328,8 +331,9 @@ slug = "elastic"
 [[company]]
 name = "Unity"
 group = "US big tech, cloud, and product"
-ats = "auto"
-slugs = ["unity3d", "unity"]
+ats = "unsupported"
+note = "old public board is gone; no feed found"
+careers = "https://unity.com/careers/positions"
 
 [[company]]
 name = "Roblox"
@@ -382,8 +386,8 @@ slug = "robinhood"
 [[company]]
 name = "Zendesk"
 group = "US big tech, cloud, and product"
-ats = "auto"
-slugs = ["zendesk"]
+ats = "workday"
+url = "https://zendesk.wd1.myworkdayjobs.com/en-US/zendesk"
 
 [[company]]
 name = "HubSpot"
@@ -412,8 +416,9 @@ slug = "grafanalabs"
 [[company]]
 name = "Nutanix"
 group = "US big tech, cloud, and product"
-ats = "auto"
-slugs = ["nutanix"]
+ats = "workday"
+url = "https://nutanix.wd1.myworkdayjobs.com/en-US/Nutanix"
+careers = "https://jobs.jobvite.com/nutanix/jobs"
 
 [[company]]
 name = "Pure Storage"
@@ -424,20 +429,23 @@ slug = "purestorage"
 [[company]]
 name = "NetApp"
 group = "US big tech, cloud, and product"
-ats = "auto"
-slugs = ["netapp"]
+ats = "workday"
+url = "https://netapp.wd1.myworkdayjobs.com/en-US/NetApp"
+careers = "https://careers.netapp.com/"
 
 [[company]]
 name = "Akamai"
 group = "US big tech, cloud, and product"
-ats = "auto"
-slugs = ["akamai"]
+ats = "unsupported"
+note = "career site turns away automated requests"
+careers = "https://jobs.akamai.com/en/sites/CX_1/jobs?location=India"
 
 [[company]]
 name = "Fortinet"
 group = "US big tech, cloud, and product"
-ats = "auto"
-slugs = ["fortinet"]
+ats = "oracle"
+host = "edel.fa.us2.oraclecloud.com"
+site = "CX_2001"
 
 [[company]]
 name = "Check Point"
@@ -466,14 +474,16 @@ slugs = ["commvault"]
 [[company]]
 name = "Wix"
 group = "US big tech, cloud, and product"
-ats = "auto"
-slugs = ["wix", "wix2"]
+ats = "unsupported"
+note = "public board lists no jobs"
+careers = "https://careers.wix.com/"
 
 [[company]]
 name = "Canva"
 group = "US big tech, cloud, and product"
-ats = "auto"
-slugs = ["canva"]
+ats = "unsupported"
+note = "public board lists no jobs"
+careers = "https://www.lifeatcanva.com/en/jobs/"
 
 [[company]]
 name = "Miro"
@@ -484,8 +494,9 @@ slugs = ["miro", "realtimeboardglobal"]
 [[company]]
 name = "Grammarly"
 group = "US big tech, cloud, and product"
-ats = "auto"
-slugs = ["grammarly"]
+ats = "unsupported"
+note = "old public board is gone; no feed found"
+careers = "https://www.grammarly.com/jobs"
 
 [[company]]
 name = "GitLab"
@@ -532,8 +543,9 @@ slug = "supabase"
 [[company]]
 name = "Dynatrace"
 group = "Developer tools, infrastructure, and other product"
-ats = "auto"
-slugs = ["dynatrace"]
+ats = "unsupported"
+note = "no public job feed found"
+careers = "https://careers.dynatrace.com/"
 
 [[company]]
 name = "New Relic"
@@ -544,8 +556,9 @@ slugs = ["newrelic"]
 [[company]]
 name = "Cohesity"
 group = "Developer tools, infrastructure, and other product"
-ats = "auto"
-slugs = ["cohesity"]
+ats = "unsupported"
+note = "old public board is gone; no feed found"
+careers = "https://www.cohesity.com/company/careers/"
 
 [[company]]
 name = "Lyft"
@@ -588,14 +601,15 @@ slugs = ["thoughtworks"]
 [[company]]
 name = "Sprinklr"
 group = "Developer tools, infrastructure, and other product"
-ats = "auto"
-slugs = ["sprinklr"]
+ats = "workday"
+url = "https://sprinklr.wd1.myworkdayjobs.com/en-US/careers"
 
 [[company]]
 name = "Yellow.ai"
 group = "Developer tools, infrastructure, and other product"
-ats = "auto"
-slugs = ["yellowai", "yellow"]
+ats = "unsupported"
+note = "no public job feed found"
+careers = "https://careers.yellow.ai/"
 
 [[company]]
 name = "Observe.AI"
@@ -606,8 +620,8 @@ slugs = ["observeai", "observe-ai"]
 [[company]]
 name = "Hasura"
 group = "Developer tools, infrastructure, and other product"
-ats = "auto"
-slugs = ["hasura"]
+ats = "gem"
+slug = "promptql"
 
 [[company]]
 name = "Atlan"
@@ -685,8 +699,9 @@ slugs = ["wise", "transferwise"]
 [[company]]
 name = "Klarna"
 group = "Developer tools, infrastructure, and other product"
-ats = "auto"
-slugs = ["klarna"]
+ats = "unsupported"
+note = "no India roles on its board"
+careers = "https://www.klarna.com/careers/"
 
 [[company]]
 name = "Monzo"
@@ -717,8 +732,8 @@ careers = "https://careers.swiggy.com/"
 [[company]]
 name = "Eternal (Zomato)"
 group = "Indian product, internet, and fintech"
-ats = "auto"
-slugs = ["zomato", "eternal"]
+ats = "unsupported"
+note = "no public job feed found"
 careers = "https://www.eternal.com/careers"
 
 [[company]]
@@ -730,8 +745,9 @@ slugs = ["razorpaysoftwareprivatelimited", "razorpay"]
 [[company]]
 name = "PhonePe"
 group = "Indian product, internet, and fintech"
-ats = "auto"
-slugs = ["phonepe", "phonepeprivatelimited"]
+ats = "unsupported"
+note = "old public board is gone; no feed found"
+careers = "https://www.phonepe.com/careers/"
 
 [[company]]
 name = "CRED"
@@ -755,8 +771,8 @@ slugs = ["meesho"]
 [[company]]
 name = "Myntra"
 group = "Indian product, internet, and fintech"
-ats = "auto"
-slugs = ["myntra"]
+ats = "unsupported"
+note = "old public board is gone; no feed found"
 careers = "https://careers.myntra.com/"
 
 [[company]]
@@ -769,8 +785,9 @@ careers = "https://paytm.com/careers/"
 [[company]]
 name = "Ola"
 group = "Indian product, internet, and fintech"
-ats = "auto"
-slugs = ["olacabs", "ola", "olaelectric"]
+ats = "unsupported"
+note = "no public job feed found"
+careers = "https://www.olacabs.com/careers"
 
 [[company]]
 name = "Dream11"
@@ -794,20 +811,22 @@ careers = "https://careers.zohocorp.com/jobs/Careers"
 [[company]]
 name = "Postman"
 group = "Indian product, internet, and fintech"
-ats = "auto"
-slugs = ["postman", "getpostman"]
+ats = "unsupported"
+note = "old public board is gone; no feed found"
+careers = "https://www.postman.com/company/careers/"
 
 [[company]]
 name = "BrowserStack"
 group = "Indian product, internet, and fintech"
-ats = "auto"
-slugs = ["browserstack"]
+ats = "workday"
+url = "https://browserstack.wd3.myworkdayjobs.com/en-US/External"
 
 [[company]]
 name = "Chargebee"
 group = "Indian product, internet, and fintech"
-ats = "auto"
-slugs = ["chargebee"]
+ats = "unsupported"
+note = "no public job feed found"
+careers = "https://jobs.chargebee.com/"
 
 [[company]]
 name = "Druva"
@@ -824,8 +843,8 @@ slugs = ["unacademy"]
 [[company]]
 name = "Lenskart"
 group = "Indian product, internet, and fintech"
-ats = "auto"
-slugs = ["lenskart"]
+ats = "recruitee"
+slug = "lenskartcareers"
 
 [[company]]
 name = "Zepto"
@@ -874,8 +893,9 @@ slugs = ["policybazaar", "pbfintech"]
 [[company]]
 name = "Delhivery"
 group = "Indian product, internet, and fintech"
-ats = "auto"
-slugs = ["delhivery"]
+ats = "unsupported"
+note = "career site turns away automated requests"
+careers = "https://delhivery.darwinbox.in/ms/candidate/careers"
 
 [[company]]
 name = "Urban Company"
@@ -892,8 +912,9 @@ slugs = ["cars24"]
 [[company]]
 name = "Ather Energy"
 group = "Indian product, internet, and fintech"
-ats = "auto"
-slugs = ["atherenergy", "ather"]
+ats = "unsupported"
+note = "career site turns away automated requests"
+careers = "https://atherenergy.darwinbox.in/ms/candidate/careers"
 
 [[company]]
 name = "Goldman Sachs"
@@ -906,7 +927,7 @@ careers = "https://higher.gs.com/results?LOCATION=Bengaluru|Hyderabad"
 name = "Morgan Stanley"
 group = "Finance, trading, and payments"
 ats = "unsupported"
-note = "custom careers site, no public feed"
+note = "career site turns away automated requests"
 careers = "https://morganstanley.eightfold.ai/careers?location=India"
 
 [[company]]
@@ -926,7 +947,7 @@ url = "https://citi.wd5.myworkdayjobs.com/en-US/2"
 name = "Bank of America"
 group = "Finance, trading, and payments"
 ats = "workday"
-url = "https://ghr.wd1.myworkdayjobs.com/en-US/Lateral-US"
+url = "https://ghr.wd1.myworkdayjobs.com/en-US/lateral-ba_continuum"
 
 [[company]]
 name = "Deutsche Bank"
@@ -958,15 +979,15 @@ url = "https://wd1.myworkdaysite.com/en-US/recruiting/wf/WellsFargoJobs"
 [[company]]
 name = "American Express"
 group = "Finance, trading, and payments"
-ats = "unsupported"
-note = "custom careers site, no public feed"
-careers = "https://aexp.eightfold.ai/careers?location=India"
+ats = "oracle"
+host = "egug.fa.us2.oraclecloud.com"
+site = "CX_1"
 
 [[company]]
 name = "Visa"
 group = "Finance, trading, and payments"
-ats = "auto"
-slugs = ["visa"]
+ats = "workday"
+url = "https://visa.wd5.myworkdayjobs.com/en-US/Visa"
 
 [[company]]
 name = "Mastercard"
@@ -1070,7 +1091,7 @@ careers = "https://www.mlp.com/careers/"
 name = "Walmart Global Tech"
 group = "Global capability centers, hardware, and enterprise"
 ats = "workday"
-url = "https://walmart.wd5.myworkdayjobs.com/en-US/WalmartExternal"
+url = "https://walmart.wd504.myworkdayjobs.com/en-US/WalmartExternal"
 
 [[company]]
 name = "Target"
@@ -1145,9 +1166,9 @@ url = "https://hp.wd5.myworkdayjobs.com/en-US/ExternalCareerSite"
 [[company]]
 name = "Nokia"
 group = "Global capability centers, hardware, and enterprise"
-ats = "unsupported"
-note = "custom careers site, no public feed"
-careers = "https://jobs.nokia.com/en/sites/CX_1/jobs?location=India"
+ats = "oracle"
+host = "fa-evmr-saasfaprod1.fa.ocs.oraclecloud.com"
+site = "CX_1"
 
 [[company]]
 name = "Ericsson"
@@ -1193,8 +1214,9 @@ url = "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site"
 [[company]]
 name = "McAfee"
 group = "Global capability centers, hardware, and enterprise"
-ats = "workday"
-url = "https://mcafee.wd1.myworkdayjobs.com/en-US/External"
+ats = "unsupported"
+note = "Workday site returns no jobs"
+careers = "https://careers.mcafee.com/"
 
 [[company]]
 name = "Samsung R&D"
@@ -1250,15 +1272,16 @@ url = "https://hitachi.wd1.myworkdayjobs.com/en-US/hitachi"
 [[company]]
 name = "Amdocs"
 group = "Global capability centers, hardware, and enterprise"
-ats = "workday"
-url = "https://amdocs.wd3.myworkdayjobs.com/en-US/Amdocs"
+ats = "unsupported"
+note = "career site turns away automated requests"
+careers = "https://jobs.amdocs.com/careers?location=India"
 
 [[company]]
 name = "Ford"
 group = "Global capability centers, hardware, and enterprise"
-ats = "unsupported"
-note = "custom careers site, no public feed"
-careers = "https://efds.fa.em5.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/"
+ats = "oracle"
+host = "efds.fa.em5.oraclecloud.com"
+site = "CX_1"
 
 [[company]]
 name = "Honeywell"

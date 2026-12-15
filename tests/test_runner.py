@@ -72,6 +72,23 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(len(rr.new), 1)
         send.assert_called_once()
 
+    def test_newly_readable_company_is_recorded_quietly(self):
+        with mock.patch.object(runner.notify, "send", return_value=["ntfy"]) as send:
+            runner.run(self.root)                       # bootstrap: Acme alerts once
+            runner.ADAPTERS["fake_broken"] = lambda c: [  # Broken gets fixed
+                Job(c.name, "Senior SRE", "https://b/1", ["Pune"], "1")]
+            rr = runner.run(self.root)
+            self.assertEqual(rr.first_read, ["Broken"])
+            self.assertEqual(rr.new, [])
+            self.assertEqual(len(rr.seeded), 1)
+            self.assertEqual(send.call_count, 1)        # no alert for its old openings
+            runner.ADAPTERS["fake_broken"] = lambda c: [
+                Job(c.name, "Senior SRE", "https://b/1", ["Pune"], "1"),
+                Job(c.name, "Senior Platform Engineer", "https://b/2", ["Pune"], "2")]
+            rr = runner.run(self.root)                  # a later posting does alert
+            self.assertEqual([j.url for j in rr.new], ["https://b/2"])
+            self.assertEqual(send.call_count, 2)
+
     def test_scoring(self):
         with open(os.path.join(self.root, "state_resume.txt"), "w") as f:
             f.write("Go Kafka Kubernetes AWS")

@@ -48,6 +48,9 @@ def main(argv=None) -> int:
     ok = [c for c in rr.companies if c.ok]
     bad = [c for c in rr.companies if not c.ok]
     print(f"companies read: {len(ok)}/{len(rr.companies)}   matches: {len(rr.matches)}   new: {len(rr.new)}")
+    if rr.first_read:
+        print(f"read for the first time (openings recorded quietly, {len(rr.seeded)} jobs): "
+              + ", ".join(rr.first_read))
     if a.cmd == "probe":
         for c in sorted(rr.companies, key=lambda c: (not c.ok, c.name)):
             flag = "OK " if c.ok else "-- "

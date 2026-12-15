@@ -3,8 +3,8 @@
 Every adapter reads a public, unauthenticated job feed. None of them log in,
 apply, or submit anything.
 """
-from . import (amazon, ashby, atlassian, eightfold, greenhouse, lever, oracle,
-               recruitee, smartrecruiters, uber, workable, workday)
+from . import (amazon, ashby, atlassian, eightfold, gem, greenhouse, lever, oracle,
+               recruitee, smartrecruiters, workable, workday)
 
 ADAPTERS = {
     "greenhouse": greenhouse.fetch,
@@ -17,7 +17,7 @@ ADAPTERS = {
     "eightfold": eightfold.fetch,
     "oracle": oracle.fetch,
     "amazon": amazon.fetch,
-    "uber": uber.fetch,
+    "gem": gem.fetch,
     "atlassian": atlassian.fetch,
 }
 

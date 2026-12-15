@@ -45,6 +45,8 @@ class RunResult:
     scores: dict = field(default_factory=dict)
     notified: list[str] = field(default_factory=list)
     bootstrap: bool = False
+    seeded: list[Job] = field(default_factory=list)
+    first_read: list[str] = field(default_factory=list)
 
 
 def _fetch_one(c: Company, disc: Discovery) -> tuple[CompanyResult, list[Job]]:
@@ -74,6 +76,20 @@ def _fetch_one(c: Company, disc: Discovery) -> tuple[CompanyResult, list[Job]]:
         return res, []
     finally:
         res.seconds = round(time.time() - t0, 1)
+
+
+def _load_readable(path: str, store: SeenStore) -> set[str]:
+    if os.path.exists(path):
+        with open(path) as f:
+            return set(json.load(f))
+    # first run with this file: trust every company that already has jobs on record
+    return {f"{v['company']}|*" for v in store.data.values()}
+
+
+def _save_readable(path: str, keys: set[str]) -> None:
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(sorted(keys), f, indent=1)
 
 
 def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta: bool = True,
@@ -119,7 +135,17 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
         rr.scores[j.key] = {"score": s, "skills": skills}
 
     rr.bootstrap = store.empty
-    rr.new = [j for j in rr.matches if j not in store
+    # A company read for the first time (newly fixed, or its board moved) has
+    # its current openings recorded quietly, so only later postings alert.
+    readable_path = os.path.join(state, "readable.json")
+    known = _load_readable(readable_path, store)
+    ok_keys = {r.name: f"{r.name}|{r.ats}" for r in rr.companies if r.ok}
+    if not rr.bootstrap:
+        rr.first_read = sorted(n for n, k in ok_keys.items()
+                               if k not in known and f"{n}|*" not in known)
+    first = set(rr.first_read)
+    rr.seeded = [j for j in rr.matches if j.company in first and j not in store]
+    rr.new = [j for j in rr.matches if j not in store and j.company not in first
               and (rr.scores[j.key]["score"] is None or rr.scores[j.key]["score"] >= min_score)]
     rr.new.sort(key=lambda j: (-(rr.scores[j.key]["score"] or -1), j.company, j.title))
 
@@ -132,8 +158,11 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
     if save_seen and (rr.notified or not rr.new):
         for j in rr.new:
             store.add(j, alerted=True)
+        for j in rr.seeded:
+            store.add(j, alerted=False)
         store.prune()
         store.save()
+        _save_readable(readable_path, known | set(ok_keys.values()))
     if save_meta:
         disc.save()
         write_report(os.path.join(state, "last_run.json"), rr)
@@ -161,6 +190,8 @@ def write_report(path: str, rr: RunResult) -> None:
     report = {
         "started": rr.started,
         "bootstrap": rr.bootstrap,
+        "first_read": rr.first_read,
+        "seeded": len(rr.seeded),
         "notified": rr.notified,
         "readable": sorted([c.name for c in rr.companies if c.ok]),
         "unreadable": sorted([{"company": c.name, "why": c.error, "careers": c.careers}

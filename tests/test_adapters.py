@@ -2,8 +2,8 @@
 import unittest
 from unittest import mock
 
-from jobwatch.adapters import (amazon, ashby, atlassian, eightfold, greenhouse, lever, oracle,
-                               smartrecruiters, uber, workday)
+from jobwatch.adapters import (gem, amazon, ashby, atlassian, eightfold, greenhouse, lever, oracle,
+                               smartrecruiters, workday)
 from jobwatch.models import Company
 
 
@@ -90,11 +90,12 @@ class AdapterTests(unittest.TestCase):
             j = amazon.fetch(Company("Amazon", "amazon"))[0]
         self.assertEqual(j.url, "https://www.amazon.jobs/en/jobs/123")
 
-    def test_uber_and_atlassian(self):
-        up = {"data": {"results": [{"id": 1, "title": "Senior Software Engineer",
-                                    "allLocations": [{"city": "Bangalore", "countryName": "India"}]}]}}
-        with mock.patch.object(uber, "post_json", return_value=up):
-            self.assertEqual(uber.fetch(Company("Uber", "uber"))[0].locations, ["Bangalore, India"])
+    def test_gem_and_atlassian(self):
+        gp = [{"id": 9, "title": "Senior Platform Engineer", "absolute_url": "https://jobs.gem.com/x/9",
+               "location": {"name": "Bengaluru, India"}, "offices": [], "first_published_at": "2026-12-01T00:00:00Z"}]
+        with mock.patch.object(gem, "get_json", return_value=gp):
+            j = gem.fetch(Company("Hasura", "gem", params={"slug": "x"}))[0]
+        self.assertEqual((j.locations, j.posted), (["Bengaluru, India"], "2026-12-01"))
         ap = [{"id": 5, "title": "Senior Backend Engineer", "locations": ["Bengaluru - India"]}]
         with mock.patch.object(atlassian, "get_json", return_value=ap):
             self.assertEqual(atlassian.fetch(Company("Atlassian", "atlassian"))[0].job_id, "5")
