@@ -54,8 +54,8 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual([j.url for j in rr.new], ["https://a/1"])
             self.assertTrue(rr.bootstrap)
             title, body = send.call_args[0][:2]
-            self.assertIn("Acme, Senior Backend Engineer", title)
-            self.assertIn("pay unlisted", body)
+            self.assertIn("Acme", title)
+            self.assertIn("Senior Backend Engineer", body)
             report = json.load(open(os.path.join(self.root, "state", "last_run.json")))
             self.assertEqual(report["readable"], ["Acme"])
             self.assertEqual({u["company"] for u in report["unreadable"]}, {"Broken", "Hand"})
@@ -123,9 +123,8 @@ class RunnerTests(unittest.TestCase):
         # one push per role, sent in reverse so the best fit lands on top
         self.assertEqual(send.call_count, 2)
         title, body = send.call_args_list[-1][0][:2]
-        self.assertIn("89% fit", title)
-        self.assertIn("asks 4+ yrs", body)
-        self.assertIn("Skills: go, kubernetes, redis", body)
+        self.assertEqual(title, "89% Acme")
+        self.assertEqual(body, "Senior Backend Engineer\nBengaluru | 4+ yrs\ngo, kubernetes, redis")
 
     def test_stale_postings_are_recorded_quietly(self):
         def jobs(c):

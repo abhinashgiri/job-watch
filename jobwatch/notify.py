@@ -24,6 +24,7 @@ def _ntfy(title: str, body: str, click: str | None) -> str | None:
                "Content-Type": "text/plain; charset=utf-8"}
     if click:
         headers["Click"] = click
+        headers["Actions"] = f"view, Apply, {click}"
     if os.environ.get("NTFY_TOKEN"):
         headers["Authorization"] = "Bearer " + os.environ["NTFY_TOKEN"]
     import urllib.request

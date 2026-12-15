@@ -202,17 +202,23 @@ def run(root: str, *, notify_on: bool = True, save_seen: bool = True, save_meta:
 
 
 def job_push(rr: RunResult, j: Job, rank: str = "") -> tuple[str, str, str]:
-    """One role as one push: (title, body, link)."""
+    """One role as one short push: (title, body, link).
+
+    Kept short so the phone shows it without cutting it off: the title is just
+    rank, fit and company; the body is the job title, one line of facts and the
+    top skills. Tapping the push (or its Apply button) opens the posting."""
     info = rr.scores.get(j.key, {})
-    head = f"{info['score']}% fit: " if info.get("score") is not None else ""
-    title = f"{rank}{head}{j.company}, {j.title}"
-    bits = [j.location_text]
+    fit = f"{info['score']}% " if info.get("score") is not None else ""
+    title = f"{rank}{fit}{j.company}".strip()
+    yrs = f"{info['years']:g}+ yrs" if info.get("years") is not None else ""
+    age = info.get("age_h")
+    when = "" if age is None else ("new" if age < 1 else f"{round(age)}h ago" if age < 48 else f"{round(age / 24)}d ago")
+    city = (j.location_text or "").split(";")[0].split(",")[0].strip()[:24]
+    facts = " | ".join(x for x in (city, yrs, when, f"pay {j.pay}" if j.pay else "") if x)
+    lines = [j.title[:70], facts]
     if info.get("skills"):
-        bits.append("Skills: " + ", ".join(info["skills"][:5]))
-    extra = [x for x in (years_label(info.get("years")), age_label(info.get("age_h"))) if x]
-    extra.append(f"pay: {j.pay}" if j.pay else "pay unlisted")
-    bits.append(" | ".join(extra))
-    return title[:250], "\n".join(bits), j.url
+        lines.append(", ".join(info["skills"][:4]))
+    return title[:60], "\n".join(l for l in lines if l), j.url
 
 
 def format_alerts(rr: RunResult) -> list[tuple[str, str, str]]:
@@ -220,9 +226,8 @@ def format_alerts(rr: RunResult) -> list[tuple[str, str, str]]:
     pushes = [job_push(rr, j) for j in rr.new[:MAX_JOB_PUSHES]]
     rest = rr.new[MAX_JOB_PUSHES:]
     if rest:
-        names = "\n".join(f"• {j.company}: {j.title}" for j in rest[:15])
-        more = f"\n…and {len(rest) - 15} more" if len(rest) > 15 else ""
-        pushes.append((f"{len(rest)} more new roles with lower fit", names + more, rest[0].url))
+        names = ", ".join(dict.fromkeys(j.company for j in rest))
+        pushes.append((f"{len(rest)} more new roles, lower fit", names[:180], rest[0].url))
     return pushes
 
 
