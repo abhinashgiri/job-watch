@@ -13,7 +13,7 @@ import os
 import sys
 
 from . import notify
-from .registry import load_config
+from .registry import load_companies, load_config
 from .runner import format_alert, job_push, run, send_pushes
 
 ROOT = os.environ.get("JOBWATCH_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -46,6 +46,9 @@ def main(argv=None) -> int:
         min_score = a.min_score if a.min_score is not None else cfg.get("min_score", 0)
         max_age = cfg.get("max_age_hours", 36)
         allowed = set(cfg.get("companies", []))
+        groups = set(cfg.get("groups", []))
+        if groups:
+            allowed |= {c.name for c in load_companies(os.path.join(ROOT, "companies.toml")) if c.group in groups}
         rr = run(ROOT, notify_on=False, save_seen=False, save_meta=False)
         if not any(v["score"] is not None for v in rr.scores.values()):
             print("no profile or resume found, so nothing can be scored; add the PROFILE_TOML secret")

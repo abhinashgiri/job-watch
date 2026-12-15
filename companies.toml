@@ -1294,3 +1294,351 @@ group = "Global capability centers, hardware, and enterprise"
 ats = "unsupported"
 note = "custom careers site, no public feed"
 careers = "https://careers.honeywell.com/us/en/search-results?location=India"
+
+[[company]]
+name = "InMobi"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["inmobi"]
+
+[[company]]
+name = "Glance"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["glance", "glanceinmobi"]
+
+[[company]]
+name = "ShareChat"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["sharechat", "mohallatech"]
+
+[[company]]
+name = "BharatPe"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["bharatpe"]
+
+[[company]]
+name = "Slice"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["slice", "sliceit"]
+
+[[company]]
+name = "Jupiter"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["jupiter", "jupitermoney"]
+
+[[company]]
+name = "Navi"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["navi", "navitechnologies"]
+
+[[company]]
+name = "Acko"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["acko"]
+
+[[company]]
+name = "Go Digit"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["godigit", "digit"]
+
+[[company]]
+name = "Upstox"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["upstox"]
+
+[[company]]
+name = "Licious"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["licious"]
+
+[[company]]
+name = "Rapido"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["rapido", "rapidobikes"]
+
+[[company]]
+name = "OYO"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["oyo", "oyorooms"]
+
+[[company]]
+name = "Udaan"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["udaan"]
+
+[[company]]
+name = "Zeta"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["zeta", "zetatech", "zetasuite"]
+
+[[company]]
+name = "Innovaccer"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["innovaccer"]
+
+[[company]]
+name = "Darwinbox"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["darwinbox"]
+
+[[company]]
+name = "LeadSquared"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["leadsquared"]
+
+[[company]]
+name = "MindTickle"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["mindtickle"]
+
+[[company]]
+name = "Whatfix"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["whatfix"]
+
+[[company]]
+name = "Icertis"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["icertis"]
+
+[[company]]
+name = "Uniphore"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["uniphore"]
+
+[[company]]
+name = "Gupshup"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["gupshup"]
+
+[[company]]
+name = "MPL"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["mpl", "mobilepremierleague"]
+
+[[company]]
+name = "Games24x7"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["games24x7"]
+
+[[company]]
+name = "Physics Wallah"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["physicswallah", "pw"]
+
+[[company]]
+name = "upGrad"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["upgrad"]
+
+[[company]]
+name = "Purplle"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["purplle"]
+
+[[company]]
+name = "Pocket FM"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["pocketfm"]
+
+[[company]]
+name = "Spinny"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["spinny"]
+
+[[company]]
+name = "CarDekho"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["cardekho", "girnarsoft"]
+
+[[company]]
+name = "OfBusiness"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["ofbusiness"]
+
+[[company]]
+name = "Zetwerk"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["zetwerk"]
+
+[[company]]
+name = "Moglix"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["moglix"]
+
+[[company]]
+name = "CoinDCX"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["coindcx"]
+
+[[company]]
+name = "CoinSwitch"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["coinswitch"]
+
+[[company]]
+name = "Fractal Analytics"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["fractal", "fractalanalytics"]
+
+[[company]]
+name = "Perfios"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["perfios"]
+
+[[company]]
+name = "M2P Fintech"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["m2p", "m2pfintech"]
+
+[[company]]
+name = "Open Financial"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["open", "openfinancial"]
+
+[[company]]
+name = "Khatabook"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["khatabook"]
+
+[[company]]
+name = "Cult.fit"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["cultfit", "curefit"]
+
+[[company]]
+name = "BigBasket"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["bigbasket"]
+
+[[company]]
+name = "Tata 1mg"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["1mg", "tata1mg"]
+
+[[company]]
+name = "PharmEasy"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["pharmeasy"]
+
+[[company]]
+name = "NoBroker"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["nobroker"]
+
+[[company]]
+name = "Livspace"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["livspace"]
+
+[[company]]
+name = "Rebel Foods"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["rebelfoods"]
+
+[[company]]
+name = "Ninjacart"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["ninjacart"]
+
+[[company]]
+name = "VerSe (Dailyhunt)"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["verse", "versemedia", "dailyhunt"]
+
+[[company]]
+name = "Plum"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["plum", "plumhq"]
+
+[[company]]
+name = "smallcase"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["smallcase"]
+
+[[company]]
+name = "Fi Money"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["fi", "epifi"]
+
+[[company]]
+name = "PayU"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["payu"]
+
+[[company]]
+name = "InCred"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["incred"]
+
+[[company]]
+name = "ClearTax"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["cleartax", "clear"]
+
+[[company]]
+name = "Hevo Data"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["hevodata", "hevo"]
+
+[[company]]
+name = "Lendingkart"
+group = "Indian unicorns and product companies"
+ats = "auto"
+slugs = ["lendingkart"]
