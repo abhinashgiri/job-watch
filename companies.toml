@@ -113,8 +113,9 @@ careers = "https://www.ibm.com/careers/search?field_keyword_05[0]=India"
 [[company]]
 name = "Intuit"
 group = "US big tech, cloud, and product"
-ats = "workday"
-url = "https://intuit.wd1.myworkdayjobs.com/en-US/Intuit"
+ats = "unsupported"
+note = "Workday site needs a sign-in"
+careers = "https://jobs.intuit.com/search-jobs/India"
 
 [[company]]
 name = "ServiceNow"
@@ -211,8 +212,9 @@ url = "https://zoom.wd5.myworkdayjobs.com/en-US/Zoom"
 [[company]]
 name = "DocuSign"
 group = "US big tech, cloud, and product"
-ats = "workday"
-url = "https://docusign.wd1.myworkdayjobs.com/en-US/DocuSign_Careers"
+ats = "unsupported"
+note = "Workday site address has changed; no working feed found"
+careers = "https://careers.docusign.com/jobs?location=India"
 
 [[company]]
 name = "Autodesk"
@@ -262,8 +264,9 @@ url = "https://intel.wd1.myworkdayjobs.com/en-US/External"
 [[company]]
 name = "AMD"
 group = "US big tech, cloud, and product"
-ats = "workday"
-url = "https://amd.wd1.myworkdayjobs.com/en-US/External"
+ats = "unsupported"
+note = "Workday site address has changed; no working feed found"
+careers = "https://careers.amd.com/careers-home/jobs?location=India"
 
 [[company]]
 name = "Micron"
@@ -416,8 +419,8 @@ slug = "grafanalabs"
 [[company]]
 name = "Nutanix"
 group = "US big tech, cloud, and product"
-ats = "workday"
-url = "https://nutanix.wd1.myworkdayjobs.com/en-US/Nutanix"
+ats = "unsupported"
+note = "Workday site address has changed; no working feed found"
 careers = "https://jobs.jobvite.com/nutanix/jobs"
 
 [[company]]
@@ -429,8 +432,8 @@ slug = "purestorage"
 [[company]]
 name = "NetApp"
 group = "US big tech, cloud, and product"
-ats = "workday"
-url = "https://netapp.wd1.myworkdayjobs.com/en-US/NetApp"
+ats = "unsupported"
+note = "Workday site address has changed; no working feed found"
 careers = "https://careers.netapp.com/"
 
 [[company]]
@@ -1154,8 +1157,9 @@ url = "https://cadence.wd1.myworkdayjobs.com/en-US/External_Careers"
 [[company]]
 name = "Dell"
 group = "Global capability centers, hardware, and enterprise"
-ats = "workday"
-url = "https://dell.wd1.myworkdayjobs.com/en-US/External"
+ats = "unsupported"
+note = "Workday site address has changed; no working feed found"
+careers = "https://jobs.dell.com/en/search-jobs/India"
 
 [[company]]
 name = "HP"
@@ -1228,8 +1232,9 @@ careers = "https://research.samsung.com/careers"
 [[company]]
 name = "Arm"
 group = "Global capability centers, hardware, and enterprise"
-ats = "workday"
-url = "https://arm.wd1.myworkdayjobs.com/en-US/Careers"
+ats = "unsupported"
+note = "Workday site address has changed; no working feed found"
+careers = "https://careers.arm.com/search-jobs/India"
 
 [[company]]
 name = "Marvell"
